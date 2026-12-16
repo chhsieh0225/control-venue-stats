@@ -19,12 +19,12 @@ Author: Chung-Han Hsieh (National Tsing Hua University)
 | CDC | IEEE Conference on Decision and Control (proceedings) | 2015–2025 | 11,632 |
 | ACC | American Control Conference (proceedings) | 2015–2025 | 9,584 |
 | IFAC WC | IFAC World Congress (IFAC-PapersOnLine) | 2017, 2020, 2023 | 7,298 |
-| L-CSS | IEEE Control Systems Letters | 2017–2026 | 3,781 |
-| Automatica | Automatica | 2015–2026 | 6,201 |
 | TAC | IEEE Transactions on Automatic Control | 2015–2026 | 7,233 |
-| TCNS | IEEE Transactions on Control of Network Systems | 2015–2026 | 1,729 |
+| Automatica | Automatica | 2015–2026 | 6,201 |
 | SICON | SIAM Journal on Control and Optimization | 2015–2026 | 1,881 |
+| TCNS | IEEE Transactions on Control of Network Systems | 2015–2026 | 1,729 |
 | SCL | Systems & Control Letters | 2015–2026 | 1,960 |
+| L-CSS | IEEE Control Systems Letters | 2017–2026 | 3,781 |
 | | **Total** | | **51,299** |
 
 42,524 authors after merging split identities. The nine layers are counted separately and can be
@@ -45,7 +45,14 @@ OpenAlex's topic and keyword labels. It contains no abstracts and no full text.
 
 ## Method in brief
 
-- **Year.** Conferences use the conference year. Automatica, TAC, TCNS, SICON and SCL use the volume year, the year a
+- **Venue names.** The conferences appear under several names across years and databases: CDC proceedings
+  titles are worded differently from year to year, ACC 2018 is the "Annual American Control Conference", and
+  IFAC World Congress papers are published in IFAC-PapersOnLine (called IFAC Proceedings Volumes until 2014).
+  The pipeline does not match on names. CDC and ACC are selected by DOI prefix, and the IFAC World Congress by
+  volume and issue of IFAC-PapersOnLine: 50(1) for 2017, 53(2) for 2020, 56(2) for 2023. OpenAlex has no IFAC
+  Proceedings Volumes records after 2014, so the old name does not affect the years covered here; it would
+  matter if the range were extended to 2014 or earlier.
+- **Year.** Conferences use the conference year. TAC, Automatica, SICON, TCNS and SCL use the volume year, the year a
   paper is cited with, so early-access papers not yet assigned to an issue are left out. L-CSS uses the year
   in the DOI (acceptance), which puts papers with a conference option in that conference's year.
 - **What counts as a paper.** Author-less front matter, plenary abstracts, errata, editorials, book reviews,
@@ -75,8 +82,12 @@ The site's "Data & methods" tab gives the full description and per-layer counts.
 - **Topics and keywords** are assigned automatically by OpenAlex; they are not the keywords authors chose.
 - **Affiliation errors in the source.** In a few records a coauthor's affiliation is attached to the wrong author.
 - **Coverage checks are partial.** Crossref counts were compared for three CDC editions (within 1–8 records),
-  ACC 2023 (identical) and TAC as a whole (OpenAlex 3.5% lower, cause not resolved). The other layers were
-  not cross-checked.
+  ACC 2023 (identical), the three IFAC World Congress issues (OpenAlex one record fewer in each) and TAC as a
+  whole (OpenAlex 3.5% lower, cause not resolved). Automatica, SICON, TCNS, SCL and L-CSS were not cross-checked.
+- **Conference papers merged elsewhere.** 26 records (14 CDC, 12 ACC) list the conference only as a secondary
+  location, mostly because OpenAlex merged the conference version into the journal paper of the same title;
+  they are not in the conference layers. Another 25 records (19 CDC, 4 ACC, 2 IFAC) have no conference DOI or
+  no volume and issue, cannot be confirmed as proceedings papers, and are left out.
 
 ## Rebuilding the data
 
@@ -131,7 +142,7 @@ The bibliographic data come from OpenAlex; please cite it as well: Priem, J., Pi
 
 ## 中文說明
 
-這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與六本控制期刊（L-CSS、Automatica、TAC、TCNS、SICON、SCL）
+這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與六本控制期刊（TAC、Automatica、SICON、TCNS、SCL、L-CSS）
 2015–2026 年的論文，提供主題、機構、國家、作者與論文的排名和逐年趨勢，共 51,299 篇。九個資料層分開計數，
 可單獨或合併檢視。
 
