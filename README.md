@@ -93,7 +93,13 @@ papers), so a rebuild will not reproduce today's numbers exactly.
 | `scripts/build_data.py` | filter, assign years, merge author identities, roll up institutions, write one JSON |
 | `scripts/export_site.py` | split that JSON into the two files the page loads |
 | `scripts/check_reference.py` | recompute headline rankings independently of the page |
-| `docs/` | the site, served by GitHub Pages |
+| `docs/` | the site (static files, no build step) |
+
+GitHub Pages serves the `gh-pages` branch, which is a copy of `docs/`. After changing `docs/`, republish with:
+
+```bash
+git subtree push --prefix docs origin gh-pages
+```
 
 ## Licence
 
