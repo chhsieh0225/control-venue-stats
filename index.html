@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>控制理論旗艦會議與期刊統計</title>
+<meta name="author" content="Chung-Han Hsieh (National Tsing Hua University)">
+<meta name="claude:search" content="An interactive bibliometric explorer of flagship control-theory conferences and journals, 2015 to 2026, in seven layers that can be switched on separately or together: the CDC, ACC and IFAC World Congress proceedings and the journals IEEE Control Systems Letters, Automatica, IEEE Transactions on Automatic Control and SIAM Journal on Control and Optimization. Search for an author, institution, topic or country, pick a year range, and browse rankings, yearly trends, detail panels and most-cited papers. In Traditional Chinese with an English toggle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{/* plan: a proceedings index. hairline-ruled tables, condensed caps labels, mono figures; the edition strip is the one loud element */
+--plane:#f4f5f7;--surface:#ffffff;--ink:#141a22;--ink2:#58616e;--ink3:#8b93a0;--line:#e3e6eb;--axis:#c3c8d1;--accent:#1b5fc1;--wash:#e9f0fb;--mute:#c5cad3;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
+--fb:"IBM Plex Sans","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--fc:"IBM Plex Sans Condensed","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--plane:#0b0d10;--surface:#16191e;--ink:#eceff3;--ink2:#9ba3af;--ink3:#6f7885;--line:#272c34;--axis:#444b56;--accent:#6ea8f7;--wash:#17263d;--mute:#4a515c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}}
+:root[data-theme="dark"]{color-scheme:dark;--plane:#0b0d10;--surface:#16191e;--ink:#eceff3;--ink2:#9ba3af;--ink3:#6f7885;--line:#272c34;--axis:#444b56;--accent:#6ea8f7;--wash:#17263d;--mute:#4a515c;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plane);color:var(--ink);font:15px/1.5 var(--fb)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.cap{font:600 11px/1.3 var(--fc);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 20px 14px}
+.mast h1{font:600 26px/1.15 var(--fb);margin:4px 0 0;letter-spacing:-.01em;text-wrap:balance}
+.mast p{margin:6px 0 0;color:var(--ink2);font-size:13.5px;max-width:65ch}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:6px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:5px 12px;cursor:pointer;font:500 13px var(--fb);color:var(--ink2)}
+.seg button+button{border-left:1px solid var(--axis)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+</style>
+<header class="wrap mast">
+  <div>
+    <div class="cap" data-i="eyebrow">三個會議 · 四本期刊 · 2015–2026</div>
+    <h1 data-i="title">控制理論旗艦會議與期刊統計</h1>
+    <p data-i="lede">CDC、ACC、IFAC World Congress 與 L-CSS、Automatica、TAC、SICON。</p>
+  </div>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" id="lang-zh" aria-pressed="true">中文</button><button type="button" id="lang-en" aria-pressed="false">EN</button>
+  </div>
+</header>
+
+<style>
+.strip{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px 12px}
+.sgrid{display:grid;grid-template-columns:repeat(12,minmax(64px,1fr));gap:2px;overflow-x:auto;user-select:none;-webkit-user-select:none;padding-bottom:2px}
+.ed{border:0;background:none;padding:6px 2px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:6px;min-width:0;text-align:center}
+.ed:hover{background:var(--plane)}
+.ed .yr{font:500 13px var(--fm);color:var(--ink3)}
+.ed .col{height:64px;width:100%;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px solid var(--axis)}
+.ed .col i{display:block;width:min(24px,60%);background:var(--mute);border-radius:4px 4px 0 0}
+.ed .ct{font:500 12px var(--fm);color:var(--ink3)}
+.ed .city{font:500 11px/1.25 var(--fc);color:var(--ink3);min-height:28px;overflow-wrap:anywhere}
+.ed.on .yr,.ed.on .ct{color:var(--ink)}.ed.on .city{color:var(--ink2)}.ed.on .col i{background:var(--accent)}
+.ed[disabled]{cursor:default}.ed[disabled]:hover{background:none}.ed[disabled] .col i{background:none;border:1px dashed var(--axis);border-bottom:0;height:22px}.ed[disabled] .yr{color:var(--mute)}
+.sbar{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}
+.lay{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin:0 0 12px}.lay .sub2{margin-left:6px;flex-basis:100%;margin-left:0}.lay .sep{width:1px;height:18px;background:var(--axis);margin:0 4px}
+.sbar select{border:1px solid var(--axis);border-radius:6px;background:var(--surface);padding:3px 6px}
+.sbar .sum{color:var(--ink2)}.sbar .hint{color:var(--ink3);font-size:12.5px;margin-left:auto}
+.btn{border:1px solid var(--axis);background:var(--surface);border-radius:6px;padding:4px 10px;cursor:pointer;font:500 13px var(--fb)}
+.btn:hover{border-color:var(--ink2)}.btn.sm{padding:2px 8px;font-size:12.5px}.btn[disabled]{opacity:.45;cursor:default}
+</style>
+<section class="wrap" aria-labelledby="strip-cap">
+  <div class="strip">
+    <div class="lay" id="layers"></div>
+    <div class="cap" id="strip-cap" data-i="stripCap">每年論文數 · 點選年份以篩選全站</div>
+    <div class="sgrid" id="sgrid"></div>
+    <div class="sbar">
+      <label for="y-from" data-i="range">年份範圍</label>
+      <span><select id="y-from"></select> – <select id="y-to"></select></span>
+      <button class="btn" type="button" id="y-all" data-i="allYears">全部年份</button>
+      <span class="sum num" id="y-sum"></span>
+      <span class="hint" data-i="stripHint">點一下選單一年，Shift＋點選或拖曳選一段</span>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--plane);margin-top:14px;border-bottom:1px solid var(--axis)}
+.tabs .wrap{display:flex;align-items:center;gap:0 14px}
+#tabs{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0}
+#tabs button{border:0;background:none;padding:11px 14px 9px;cursor:pointer;font:500 14.5px var(--fb);color:var(--ink2);border-bottom:2px solid transparent;white-space:nowrap}
+#tabs button:hover{color:var(--ink)}
+#tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.gs{position:relative;flex:none}
+.gs input{border:1px solid var(--axis);border-radius:6px;background:var(--surface);padding:5px 10px;width:270px}
+.gsres{position:absolute;right:0;top:calc(100% + 6px);width:min(460px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:var(--surface);border:1px solid var(--axis);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.16);padding:6px 8px 8px;display:none;z-index:15}
+.gsres.open{display:block}.gsres .cap{margin:8px 6px 2px}
+.gsres button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;border:0;background:none;padding:6px;border-radius:6px;cursor:pointer;text-align:left;font-size:13.5px}
+.gsres button:hover,.gsres button:focus-visible{background:var(--wash)}
+.gsres .nm{min-width:0;overflow-wrap:anywhere}.gsres .num{white-space:nowrap;flex:none}
+@media (max-width:760px){.tabs .wrap{flex-wrap:wrap}.gs{order:-1;flex-basis:100%;padding-top:8px}.gs input{width:100%}.gsres{left:0;right:auto}}
+main.wrap{padding:18px 20px 64px;min-height:60vh}
+.load{color:var(--ink2);padding:40px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.card h3{font:600 15px/1.3 var(--fb);margin:0;text-wrap:balance}
+.note{color:var(--ink2);font-size:12.5px;margin:2px 0 0;max-width:80ch}
+.stack{display:flex;flex-direction:column;gap:14px}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.g2{grid-template-columns:minmax(0,1fr)}}
+.tile .val{font:600 28px/1.1 var(--fb);margin-top:6px;letter-spacing:-.01em}
+.tile .row{display:flex;align-items:flex-end;justify-content:space-between;gap:6px 10px;flex-wrap:wrap}
+.tile .sub{font-size:12px;color:var(--ink3);margin-top:4px}
+.spark .sp-all{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.spark .sp-sel{fill:none;stroke:var(--accent);stroke-width:1.75;stroke-linejoin:round;stroke-linecap:round}
+.spark .sp-area{fill:var(--accent);opacity:.1}.spark .sp-dot{fill:var(--accent);stroke:var(--surface);stroke-width:1.5}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.lb{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
+.lb li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:baseline;font-size:13.5px}
+.lb .bar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--wash)}.lb .bar i{display:block;height:100%;border-radius:2px;background:var(--accent)}
+.lnk{border:0;background:none;padding:0;cursor:pointer;text-align:left;color:var(--ink);font:inherit;text-decoration:underline;text-decoration-color:var(--axis);text-underline-offset:3px}
+.lnk:hover{text-decoration-color:var(--accent);color:var(--accent)}
+.more{border:0;background:none;padding:0;cursor:pointer;color:var(--accent);font:500 13px var(--fb)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 11px/1.3 var(--fc);letter-spacing:.07em;text-transform:uppercase;color:var(--ink2);border-bottom:1px solid var(--axis);white-space:nowrap;vertical-align:bottom}
+th button{border:0;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit}
+th button:hover,th[aria-sort] button{color:var(--ink)}
+td.r,th.r{text-align:right}td.r{font-family:var(--fm);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.rk{font-family:var(--fm);color:var(--ink3);width:1%}
+tr.sel td{background:var(--wash)}tr.dim td,td.dimc{color:var(--ink3)}
+.sub2{color:var(--ink2);font-size:12.5px}
+.tag{display:inline-block;font:500 11px/1.5 var(--fc);letter-spacing:.04em;color:var(--ink2);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;white-space:nowrap}
+.mbar{display:block;height:3px;border-radius:2px;background:var(--accent);margin-top:3px;margin-left:auto}
+.pick{width:16px;height:16px;border-radius:4px;border:1.5px solid var(--axis);background:none;cursor:pointer;padding:0;vertical-align:-2px}
+.pick[aria-pressed="true"]{border-color:transparent}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.ctl input[type=search],.ctl input[type=text],.ctl select{border:1px solid var(--axis);border-radius:6px;background:var(--surface);padding:5px 9px;min-width:0}
+.ctl input[type=search],.ctl input[type=text]{width:min(280px,100%)}
+.ctl .sp{margin-left:auto}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin:2px 0 6px}
+.legend .lg{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:3px;border-radius:2px;display:inline-block}
+.legend button{border:0;background:none;color:var(--ink3);cursor:pointer;padding:0 2px;font-size:14px;line-height:1}
+svg text{font-family:var(--fm);font-size:11px;fill:var(--ink2)}svg text.dl{font-family:var(--fb);font-size:12px;fill:var(--ink)}
+.grid-l{stroke:var(--line);stroke-width:1}.axis-l{stroke:var(--axis);stroke-width:1}.band{fill:var(--plane)}.xh{stroke:var(--ink3);stroke-width:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--axis);background:var(--surface);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:12.5px}
+.chip:hover{border-color:var(--ink2)}.chip.on{background:var(--wash);border-color:var(--accent)}
+.pt{font-weight:500}.pt a{color:var(--ink);text-decoration:none}.pt a:hover{color:var(--accent);text-decoration:underline}
+.pa{font-size:12.5px;color:var(--ink2);margin-top:2px}.pa .lnk{color:var(--ink2)}
+.prose{max-width:74ch}.prose h3{margin-top:18px}.prose h3:first-child{margin-top:0}.prose ul{padding-left:18px;margin:6px 0}.prose li{margin:4px 0}.prose p{margin:6px 0}
+.empty{color:var(--ink2);padding:18px 0}
+.foot{padding:0 20px 44px;color:var(--ink2);font-size:12.5px;display:flex;flex-direction:column;gap:4px}.foot a{color:var(--accent)}.foot p{margin:0;max-width:90ch}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.14);max-width:300px;display:none}
+#tip .th{font:600 11px var(--fc);letter-spacing:.06em;color:var(--ink2);margin-bottom:4px}
+#tip .tr{display:flex;align-items:center;gap:7px;white-space:nowrap}#tip .tr b{font:500 12.5px var(--fm);min-width:44px;text-align:right}#tip .tr i{width:12px;height:3px;border-radius:2px;flex:none}
+#tip .tr span{color:var(--ink2);overflow:hidden;text-overflow:ellipsis}
+</style>
+<nav class="tabs" aria-label="Sections"><div class="wrap"><div role="tablist" id="tabs"></div><div class="gs" id="gs-box"><input type="search" id="gs" autocomplete="off" aria-label="Search" placeholder="搜尋"><div class="gsres" id="gs-res"></div></div></div></nav>
+<main class="wrap" id="main"><p class="load" id="load" data-i="loading">載入資料中…</p></main>
+<footer class="wrap foot" id="foot"></footer>
+<div id="tip" role="status"></div>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(10,14,20,.38);z-index:20;display:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--plane);border-left:1px solid var(--axis);z-index:21;display:none;flex-direction:column}
+.drawer.open,.scrim.open{display:flex}
+.dhead{padding:16px 20px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.dhead .top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.dhead h2{font:600 20px/1.25 var(--fb);margin:8px 0 4px;text-wrap:balance;overflow-wrap:anywhere}
+.dbody{padding:16px 20px 28px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kp div b{display:block;font:600 20px/1.2 var(--fb)}
+@media (max-width:520px){.kp{grid-template-columns:repeat(2,1fr)}.mast h1{font-size:22px}.sbar .hint{display:none}}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="dhead" id="dhead"></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script>
+(()=>{'use strict';
+/* ---------------------------------------------------------------- text */
+const ED={2015:['54','大阪','Osaka'],2016:['55','拉斯維加斯','Las Vegas'],2017:['56','墨爾本','Melbourne'],2018:['57','邁阿密海灘','Miami Beach'],2019:['58','尼斯','Nice'],2020:['59','濟州（線上）','Jeju (virtual)'],2021:['60','奧斯汀','Austin'],2022:['61','坎昆','Cancún'],2023:['62','新加坡','Singapore'],2024:['63','米蘭','Milan'],2025:['64','里約熱內盧','Rio de Janeiro']};
+const TX={
+eyebrow:['三個會議 · 四本期刊 · 2015–2026','Three conferences · four journals · 2015–2026'],
+title:['控制理論旗艦會議與期刊統計','Control theory: flagship conferences and journals in numbers'],
+lede:['CDC、ACC、IFAC World Congress 三個會議與 L-CSS、Automatica、TAC、SICON 四本期刊的主題、機構、國家、作者與論文排名和逐年趨勢。七個資料層可單獨或合併開啟。資料來自 OpenAlex。','Rankings and yearly trends for topics, institutions, countries, authors and papers across three conferences (CDC, ACC, IFAC World Congress) and four journals (L-CSS, Automatica, TAC, SICON). The seven layers can be switched on separately or together. Data from OpenAlex.'],
+stripCap:['每年論文數 · 點選年份以篩選全站','Papers per year · pick years to filter the whole site'],
+layers:['資料層','Layers'],layerNote:['各層分開計數，可合併檢視。L-CSS 含未在 CDC 報告的論文；期刊年份為卷期年份。','Layers are counted separately and can be combined. L-CSS includes papers not presented at CDC; journal years are volume years.'],cSrc:['來源','Venue'],
+range:['年份範圍','Year range'],allYears:['全部年份','All years'],
+stripHint:['點一下選單一年，Shift＋點選或拖曳選一段','Click for one year; Shift-click or drag for a range'],
+pending:['CDC 論文集尚未上線','CDC proceedings not yet indexed'],
+sum:['{0} 年 · {1} 篇論文','{0} years · {1} papers'],
+loading:['載入資料中…','Loading data…'],loadErr:['資料載入失敗，請重新整理頁面。','The data failed to load. Reload the page.'],
+tOverview:['總覽','Overview'],tTopics:['主題','Topics'],tInst:['機構','Institutions'],tCountry:['國家／地區','Countries'],tAuthor:['作者','Authors'],tPapers:['論文','Papers'],tMethods:['資料與方法','Data & methods'],
+kPapers:['論文','Papers'],kAuthors:['作者','Authors'],kInst:['機構','Institutions'],kCountries:['國家／地區','Countries / regions'],kTeam:['平均作者數／篇','Authors per paper'],kIntl:['跨國合作論文','International co-authorship'],kInd:['有企業作者的論文','Papers with a company author'],kSolo:['單一作者論文','Single-author papers'],
+perEd:['逐年走勢（縱軸不從零起）','Per year (axis not from zero)'],
+lbInst:['論文數最多的大學','Universities by papers'],lbAuthor:['論文數最多的作者','Authors by papers'],lbTopic:['最大的主題','Largest topics'],lbCountry:['論文數最多的國家／地區','Countries by papers'],
+seeAll:['看完整排名','Full ranking'],
+edTable:['逐年一覽','Year by year'],edNote:['點選年份可把全站切到該年。','Click a year to switch the whole site to it.'],
+cYear:['年份','Year'],cEd:['CDC 屆次與地點','CDC edition, venue'],cTopU:['論文數最多的大學','University with most papers'],cTopT:['最大主題','Largest topic'],cTopP:['被引用最多的論文','Most cited paper'],
+edN:['第 {0} 屆','{0}th'],
+mTopic:['OpenAlex 主題','OpenAlex topics'],mKw:['關鍵詞','Keywords'],mTerm:['標題詞趨勢','Title terms'],
+chShare:['佔該年論文比例','Share of each year’s papers'],chCount:['每年論文數','Papers per year'],
+chNote:['在下表勾選最多 8 項加入圖表；灰底為目前選取的年份範圍。','Tick up to 8 rows below to chart them; the shaded band is the selected year range.'],
+showTable:['看表格','Show table'],showChart:['看圖表','Show chart'],
+rise:['佔比上升最多','Biggest gains in share'],fall:['佔比下降最多','Biggest losses in share'],
+riseNote:['2015–17 與 2023–25 兩段佔比之差（百分點），僅列總篇數 {0} 篇以上者。','Change in share between 2015–17 and 2023–25, in percentage points; only items with {0}+ papers.'],
+search:['搜尋','Search'],gsPh:['搜尋作者、機構、主題、國家','Search authors, institutions, topics, countries'],gsPapers:['在論文標題與作者中搜尋「{0}」','Search paper titles and authors for “{0}”'],gsNone:['沒有符合的作者、機構、主題或國家。','No matching author, institution, topic or country.'],gsUnit:['篇','papers'],copy:['複製表格','Copy table'],copied:['已複製','Copied'],copyFail:['無法複製','Copy failed'],
+showMore:['再顯示 {0} 筆','Show {0} more'],nRows:['共 {0} 筆','{0} rows'],none:['這個範圍內沒有符合的資料。','Nothing matches in this range.'],
+cName:['名稱','Name'],cPapers:['論文數','Papers'],cShare:['佔比','Share'],cFrac:['分數計數','Fractional'],cCites:['引用數','Citations'],cAvg:['篇均引用','Cites / paper'],cH:['h 指數','h-index'],cTrend:['逐年走勢','Per year'],cAuthors:['作者數','Authors'],cIntl:['跨國合作','Intl. co-auth.'],cFirst:['第一作者','First author'],cLast:['末位作者','Last author'],cActive:['活躍年份','Active'],cDelta:['佔比變化（百分點）','Share change, pp'],cChart:['圖','Chart'],
+tyAll:['全部類型','All types'],tyE:['大學','Universities'],tyR:['研究機構','Research organisations'],tyC:['企業','Companies'],ccAll:['全部國家／地區','All countries'],
+te:['大學','University'],tf:['研究單位','Research unit'],tg:['政府／研究組織','Government / research org.'],tc:['企業','Company'],tn:['非營利','Non-profit'],th:['醫療','Healthcare'],to:['其他','Other'],
+umb:['含下屬單位','incl. sub-units'],
+instNote:['下屬單位的論文會併入上層機構（見「資料與方法」）。','Papers from sub-units are rolled up into parent institutions (see Data & methods).'],
+authNote:['作者以 OpenAlex ID 辨識並合併同名同合作者的 ID，仍可能有誤併或拆分。','Authors follow OpenAlex IDs, with same-name IDs that share coauthors merged; some errors remain.'],
+kwNote:['OpenAlex 依標題與摘要自動標註，非作者自選；只列出現 3 次以上的關鍵詞。','Assigned automatically by OpenAlex from titles and abstracts, not chosen by authors; keywords with 3+ occurrences only.'],
+topicNote:['OpenAlex 自動分類；每篇論文只計入一個主要主題。','Classified automatically by OpenAlex; each paper counts toward one primary topic.'],
+termTitle:['標題含有該詞的論文比例','Share of papers whose title contains the term'],
+termNote:['不分大小寫的子字串比對；用「|」表示「或」，例如 safe|safety。','Case-insensitive substring match; use | for OR, e.g. safe|safety.'],
+termAdd:['加入','Add'],termPh:['輸入標題詞，例如 Koopman','Type a title term, e.g. Koopman'],termPre:['常用詞','Suggestions'],termCount:['各年篇數','Papers per year'],total:['合計','Total'],term:['詞','Term'],
+pSearch:['搜尋標題或作者','Search titles or authors'],pSort:['排序','Sort by'],sC:['引用數','Citations'],sF:['FWCI','FWCI'],sYn:['年份（新到舊）','Year, newest first'],sYo:['年份（舊到新）','Year, oldest first'],
+pFilter:['篩選','Filter'],pClear:['清除','Clear'],pPaper:['論文','Paper'],pPrev:['上一頁','Previous'],pNext:['下一頁','Next'],pPage:['第 {0}／{1} 頁，共 {2} 篇','Page {0} of {1} · {2} papers'],etal:['等 {0} 人','+{0} more'],
+dBack:['返回','Back'],dClose:['關閉','Close'],dInRange:['{0} 範圍內','Within {0}'],dYears:['每年論文數','Papers per year'],dTopPapers:['被引用最多的論文','Most cited papers'],dAll:['列出全部 {0} 篇論文','List all {0} papers'],
+dAuthors:['主要作者','Authors with most papers'],dCo:['合作者','Coauthors'],dTopics:['主要主題','Main topics'],dInsts:['主要機構','Institutions with most papers'],dAff:['論文上所列單位（近期的在前）','Affiliations on the papers, recent first'],dCollab:['合作機構','Collaborating institutions'],dCountries:['國家／地區','Countries / regions'],dPartners:['合作國家／地區','Partner countries'],dSubs:['併入的下屬單位','Sub-units rolled up'],dOA:['在 OpenAlex 開啟','Open in OpenAlex'],
+kindinst:['機構','Institution'],kindcountry:['國家／地區','Country / region'],kindauthor:['作者','Author'],kindtopic:['主題','Topic'],kindkw:['關鍵詞','Keyword'],
+unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],
+};
+const METH={zh:(d,L,ex)=>[
+['資料來源',[
+`OpenAlex（${d.built} 擷取），共 ${d.papers} 篇，分成七個資料層：三個會議（CDC、ACC、IFAC World Congress）與四本期刊（L-CSS、Automatica、TAC、SICON）。各層可在頁首單獨或合併開啟，預設全部開啟。`,
+`CDC：DOI 前綴為 10.1109/CDC 的紀錄 ${fi(L.cdc.raw)} 筆，扣除論文集卷冊紀錄 ${ex('cdc','volume')} 筆、沒有作者的前言與議程等 ${ex('cdc','frontmatter')} 筆、大會演講摘要與索引 ${ex('cdc','plenary')} 筆後，得到 ${fi(L.cdc.papers)} 篇（2015–2025）。`,
+`ACC：American Control Conference 論文集的紀錄 ${fi(L.acc.raw-ex('acc','other_venue'))} 筆，扣除沒有作者的前言等 ${ex('acc','frontmatter')} 筆、一頁的演講與海報摘要等 ${ex('acc','abstract')} 筆後，得到 ${fi(L.acc.papers)} 篇（2015–2025）。2026 年論文集尚未被 OpenAlex 收錄。`,
+`IFAC World Congress：IFAC-PapersOnLine 第 50 卷第 1 期（2017，土魯斯）、第 53 卷第 2 期（2020，柏林）、第 56 卷第 2 期（2023，橫濱），扣除目錄後共 ${fi(L.ifac.papers)} 篇。2026 年大會的論文集尚未被收錄。`,
+`L-CSS：IEEE Control Systems Letters，${fi(L.lcss.papers)} 篇（2017–2026）。年份取自 DOI，也就是接受與上線的年份，這樣走會議選項的論文會落在該會議的年份。裡面包含走 CDC 選項、走 ACC 選項與純期刊投稿的論文，資料中沒有欄位可以區分。`,
+`Automatica：${fi(L.auto.papers)} 篇（第 51–194 卷，2015–2026）。已上線的 2027 年卷期 ${ex('auto','out_of_range')} 篇不計。`,
+`TAC：IEEE Transactions on Automatic Control，${fi(L.tac.papers)} 篇（第 60–71 卷，2015–2026）。已上線但尚未編入卷期的 early access ${ex('tac','early_access')} 篇不計。`,
+`SICON：SIAM Journal on Control and Optimization，${fi(L.sicon.papers)} 篇（第 53–64 卷，2015–2026）。`,
+`期刊層的共同規則：Automatica、TAC、SICON 的年份是卷期年份（論文被引用時標示的年份），不是線上首刊年份；沒有作者的目錄與編輯資訊、勘誤、編輯室文字、書評、對他人論文的評論與回覆都不算論文（L-CSS ${ex('lcss','editorial')+ex('lcss','frontmatter')} 筆、Automatica ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} 筆、TAC ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} 筆、SICON ${ex('sicon','editorial')+ex('sicon','other_venue')} 筆，含 OpenAlex 誤掛在該期刊下的其他來源紀錄）。`,
+'交叉檢查：Crossref 登錄的筆數與 OpenAlex 相比，CDC 抽查 2018、2020、2025 三屆差 1–8 筆（見下表），ACC 2023 兩邊同為 681 筆。TAC 以首次出版日在 2015–2026 的全部紀錄比較，Crossref 8,236 筆、OpenAlex 7,947 筆，少 3.5%；差額是目錄廣告之類的項目還是論文，尚未釐清。IFAC、L-CSS、Automatica、SICON 沒有做這項檢查。',
+'引用數為 OpenAlex 在擷取日的被引用次數；FWCI 是 OpenAlex 的領域加權引用影響力。']],
+['範圍限制',[
+'各層互不重疊。在 CDC 報告但刊登於 L-CSS 的論文只出現在 L-CSS 層，不在 CDC 層。CDC 論文集頁碼中 6 頁一組的缺口自 2017 年起明顯增加，可當作這類論文數量的粗估（下方 CDC 檢查表最右欄）；這個推論尚未用 IEEE Xplore 的官方資料驗證。',
+'L-CSS 層不等於「在 CDC 報告的 L-CSS 論文」，要精確區分需要各屆大會議程。',
+'同一項研究的會議版與期刊版是兩篇論文，合併開啟會議層與期刊層時會各計一次。',
+`SICON 的單位資料：2022 年以前的來源資料約有一半的作者沒有附單位（全層 ${fi(d.sic.slots)} 個作者欄位中 ${fi(d.sic.missing)} 個）。本站只對這些欄位做補值：取同一作者在前後兩年內、時間最近的其他論文上所列的單位，補上 ${fi(d.sic.filled)} 個。用 SICON 中單位已知的欄位驗證同一規則，${d.sic.cov}% 補得出來，其中 ${d.sic.hit}% 與實際單位相符。其他各層不做補值。`,
+`補值之後，作者欄位仍無法對應到機構的比例：${d.ni}。這些作者不計入機構與國家統計。`]],
+['計數方式',[
+'論文數（完整計數）：只要有一位作者隸屬該機構或國家，該篇就計 1。',
+'機構與國家依每篇論文上所列的單位計入。作者換單位後，舊論文仍記在當時的單位；作者列表顯示範圍內近期的單位，先後接續且至少 2 篇的舊單位列在括號內。',
+'少數論文的作者與單位對應在來源資料中就錯置（把合作者的單位記到另一位作者名下），會影響分數計數與個別作者的單位列表。',
+'分數計數：機構與國家以「隸屬的作者數 ÷ 該篇作者總數」計入；作者以每篇「1 ÷ 作者總數」計入。',
+'h 指數：只用所選資料層與年份範圍內的論文計算。',
+'跨國合作：作者機構分屬兩個以上國家或地區的論文，分母是能辨識出國家的論文。',
+'佔比變化：2015–17 與 2023–25 兩段佔比之差，只在所選資料層兩段都有論文時顯示。']],
+['機構歸併',[
+'依 OpenAlex（ROR）的機構層級，下屬單位的論文併入上層的研究組織、政府機關與企業母公司（例如 CNRS、Inria），以及唯一的直屬學術上層機構（例如 ETH 的自動控制實驗室併入 ETH Zurich）。',
+'同時隸屬多所大學的聯合實驗室不併入任何一所；這類實驗室的作者通常也直接列出自己的大學。',
+'帶有「含下屬單位」標記的機構，一半以上的論文來自歸併。']],
+['作者辨識',[
+`以 OpenAlex 作者 ID 為基礎（各層合計 ${d.ids} 個 ID，另有 ${d.idless} 個沒有 ID 的署名）。同名且有共同合作者或共同機構的 ID 會合併，共把 ${d.joined} 位被拆成多個 ID 的作者併回，最後得到 ${d.authors} 位作者。合併在七層合起來的資料上進行，同一人在各層是同一筆。`,
+'同名且同機構的不同作者可能被誤併，罕見的姓名拼法可能仍被拆開。']],
+['主題與關鍵詞',[
+'主題與關鍵詞都是 OpenAlex 依標題與摘要自動標註，不是作者在投稿系統選的關鍵詞。每篇論文只計入一個主要主題。',
+`關鍵詞共 ${d.kwAll} 個，本站只保留出現 ${d.kwMin} 次以上的 ${d.kwKept} 個。`,
+'標題詞趨勢直接比對論文英文標題，不經過任何分類模型。']],
+],en:(d,L,ex)=>[
+['Source',[
+`OpenAlex, retrieved ${d.built}: ${d.papers} papers in seven layers, three conferences (CDC, ACC, IFAC World Congress) and four journals (L-CSS, Automatica, TAC, SICON). Layers are switched on separately or together at the top of the page; all are on by default.`,
+`CDC: ${fi(L.cdc.raw)} records whose DOI starts with 10.1109/CDC; removing ${ex('cdc','volume')} proceedings-volume records, ${ex('cdc','frontmatter')} author-less front-matter items and ${ex('cdc','plenary')} plenary abstracts and indexes leaves ${fi(L.cdc.papers)} papers (2015–2025).`,
+`ACC: ${fi(L.acc.raw-ex('acc','other_venue'))} American Control Conference proceedings records; removing ${ex('acc','frontmatter')} author-less front-matter items and ${ex('acc','abstract')} one-page talk and poster abstracts leaves ${fi(L.acc.papers)} papers (2015–2025). The 2026 proceedings are not yet in OpenAlex.`,
+`IFAC World Congress: IFAC-PapersOnLine volume 50 issue 1 (2017, Toulouse), volume 53 issue 2 (2020, Berlin) and volume 56 issue 2 (2023, Yokohama), ${fi(L.ifac.papers)} papers after removing contents pages. The 2026 congress proceedings are not yet indexed.`,
+`L-CSS: IEEE Control Systems Letters, ${fi(L.lcss.papers)} papers (2017–2026). The year is taken from the DOI, i.e. acceptance and first online, so that papers with a conference option fall in that conference’s year. It mixes papers with the CDC option, the ACC option and journal-only submissions; no field in the data tells them apart.`,
+`Automatica: ${fi(L.auto.papers)} papers (volumes 51–194, 2015–2026). ${ex('auto','out_of_range')} papers already online in 2027 volumes are left out.`,
+`TAC: IEEE Transactions on Automatic Control, ${fi(L.tac.papers)} papers (volumes 60–71, 2015–2026). ${ex('tac','early_access')} early-access papers not yet assigned to an issue are left out.`,
+`SICON: SIAM Journal on Control and Optimization, ${fi(L.sicon.papers)} papers (volumes 53–64, 2015–2026).`,
+`Common rules for the journal layers: for Automatica, TAC and SICON the year is the volume year (the year a paper is cited with), not the first-online year; author-less contents and masthead items, errata, editorials, book reviews, and comments on and replies about other papers are not counted as papers (${ex('lcss','editorial')+ex('lcss','frontmatter')} in L-CSS, ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} in Automatica, ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} in TAC, ${ex('sicon','editorial')+ex('sicon','other_venue')} in SICON, including records from other sources that OpenAlex files under these journals).`,
+'Cross-check: Crossref record counts against OpenAlex differ by 1–8 for the three CDC editions sampled (2018, 2020, 2025; table below) and match at 681 for ACC 2023. For TAC, counting all records first published in 2015–2026, Crossref has 8,236 and OpenAlex 7,947, 3.5% fewer; whether the difference is contents-and-advert items or papers has not been resolved. IFAC, L-CSS, Automatica and SICON were not cross-checked.',
+'Citations are OpenAlex cited-by counts on the retrieval date; FWCI is OpenAlex’s field-weighted citation impact.']],
+['Scope limits',[
+'Layers do not overlap. A paper presented at CDC but published in L-CSS appears only in the L-CSS layer. Six-page gaps in the CDC proceedings page numbering grow sharply from 2017 and give a rough estimate of how many such papers there were (last column of the CDC check below); this inference has not yet been checked against IEEE Xplore.',
+'The L-CSS layer is not “L-CSS papers presented at CDC”; telling them apart needs each year’s conference program.',
+'The conference and journal versions of the same work are two papers, each counted once when conference and journal layers are combined.',
+`SICON affiliations: before 2023 about half of the author slots carry no affiliation in the source metadata (${fi(d.sic.missing)} of ${fi(d.sic.slots)} slots in the layer). For those slots only, the site fills in the institution the same author lists on their nearest other paper within two years, which filled ${fi(d.sic.filled)}. Tested on SICON slots whose affiliation is known, the same rule produces a value for ${d.sic.cov}% and that value agrees with the real one in ${d.sic.hit}% of cases. No other layer is filled in.`,
+`After that, author slots that still could not be matched to an institution: ${d.ni}. They are left out of institution and country statistics.`]],
+['Counting',[
+'Papers (full counting): a paper counts 1 for an institution or country if at least one author is affiliated with it.',
+'Institutions and countries are credited by the affiliation printed on each paper. When an author moves, earlier papers stay with the earlier institution; the author list shows the recent affiliation in the range, with an earlier one in parentheses when it clearly precedes it and has at least 2 papers.',
+'In a few records the source metadata attaches a coauthor’s affiliation to the wrong author; this affects fractional counts and individual affiliation lists.',
+'Fractional: institutions and countries get (affiliated authors ÷ all authors) per paper; authors get 1 ÷ number of authors.',
+'h-index: computed only from papers in the selected layers and year range.',
+'International co-authorship: papers whose author institutions span two or more countries or regions, out of papers with at least one identified country.',
+'Share change: difference in share between 2015–17 and 2023–25, shown only when the selected layers have papers in both periods.']],
+['Institution roll-up',[
+'Following the OpenAlex (ROR) hierarchy, papers of a sub-unit also count toward parent research organisations, agencies and corporate parents (e.g. CNRS, Inria) and toward its single closest academic parent (e.g. ETH’s Automatic Control Laboratory into ETH Zurich).',
+'A joint lab with several parent universities is not rolled into any of them; its authors usually list their own university directly.',
+'Institutions tagged “incl. sub-units” get more than half of their papers through roll-up.']],
+['Author identity',[
+`Based on OpenAlex author IDs (${d.ids} IDs across all layers plus ${d.idless} bylines without an ID). Same-name IDs that share a coauthor or an institution are merged, which rejoined ${d.joined} authors that had been split across IDs; the result is ${d.authors} authors. Merging runs on all seven layers together, so a person is one entry across layers.`,
+'Different people with the same name at the same institution may be merged, and unusual spellings may still be split.']],
+['Topics and keywords',[
+'Topics and keywords are assigned automatically by OpenAlex from titles and abstracts; they are not the keywords authors picked at submission. Each paper counts toward one primary topic.',
+`Of ${d.kwAll} keywords, the ${d.kwKept} that occur at least ${d.kwMin} times are kept.`,
+'Title-term trends match the English paper titles directly, with no classifier involved.']],
+]};
+const PRESETS=['data-driven','learning','reinforcement learning','model predictive','consensus','event-triggered','barrier function','Koopman','game','neural','distributed optimization','Kalman','stochastic','robust','distributionally robust|Wasserstein','safe|safety','quantum','power|grid'];
+
+/* ---------------------------------------------------------------- helpers */
+const S={lang:'zh',y0:0,y1:0,tab:'overview',view:{inst:{sort:'n',dir:-1,q:'',limit:50,type:'e',cc:''},country:{sort:'n',dir:-1,q:'',limit:50},author:{sort:'n',dir:-1,q:'',limit:50},topic:{sort:'n',dir:-1,q:'',limit:50},kw:{sort:'n',dir:-1,q:'',limit:50}},
+  sel:{},layers:new Set([0]),tmode:'topic',terms:['data-driven','learning','model predictive','consensus','barrier function'],pq:'',psort:'c',ppage:0,pf:null,stack:[]};
+let T,P,ALLP,NY,YEARS,LAYERS,ORD=[],INST,AUTH,TOPIC,SUB,KW,CC=[],LIST={},YT,YV,VY=[],EARLY,LATE,NSEL=0,charts=[];
+const multi=()=>S.layers.size>1,act=()=>ORD.filter(k=>S.layers.has(k)),vLast=()=>VY[VY.length-1];
+const li=()=>S.lang==='zh'?0:1;
+const t=(k,...a)=>{let s=(TX[k]||[k,k])[li()];a.forEach((v,i)=>{s=s.replace('{'+i+'}',v)});return s};
+const nf=new Intl.NumberFormat('en-US'),fi=n=>nf.format(Math.round(n)),f1=n=>(+n).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1}),pc=x=>(100*x).toFixed(1)+'%';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function el(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(k==='style')Object.assign(e.style,v);else e.setAttribute(k,v===true?'':v)}
+  for(const c of kids.flat(4)){if(c==null||c===false||c==='')continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function sv(tag,attrs,...kids){const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs||{})if(attrs[k]!=null)e.setAttribute(k,attrs[k]);for(const c of kids.flat())if(c!=null)e.append(c.nodeType?c:document.createTextNode(String(c)));return e}
+const $=id=>document.getElementById(id);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let regionNames={};
+function ccName(i){const c=CC[i];if(!c)return t('unknown');const fix={HK:['香港','Hong Kong'],MO:['澳門','Macao'],TW:['台灣','Taiwan'],CN:['中國','China']};if(fix[c])return fix[c][li()];
+  try{const k=S.lang;regionNames[k]=regionNames[k]||new Intl.DisplayNames([k==='zh'?'zh-Hant':'en'],{type:'region'});return regionNames[k].of(c)||c}catch(e){return c}}
+const rangeLabel=()=>S.y0===S.y1?String(YEARS[S.y0]):YEARS[S.y0]+'–'+YEARS[S.y1];
+const kindName={inst:i=>INST[i].name,country:i=>ccName(i),author:i=>AUTH[i],topic:i=>TOPIC[i][0],kw:i=>KW[i]};
+const doiUrl=p=>'https://doi.org/'+T.dp[p.dp]+p.ds;
+
+/* ---------------------------------------------------------------- tooltip */
+const tip=$('tip');
+function showTip(nodes,x,y){tip.textContent='';tip.append(...nodes);tip.style.display='block';const r=tip.getBoundingClientRect(),W=innerWidth,H=innerHeight;let l=x+14,tp=y+14;if(l+r.width>W-8)l=x-r.width-14;if(l<8)l=8;if(tp+r.height>H-8)tp=y-r.height-14;if(tp<8)tp=8;tip.style.left=l+'px';tip.style.top=tp+'px'}
+function hideTip(){tip.style.display='none'}
+const tipRow=(val,name,color)=>el('div',{class:'tr'},color&&el('i',{style:{background:color}}),el('b',null,val),el('span',null,name));
+
+/* ---------------------------------------------------------------- data prep */
+function prep(tables,papers){
+  T=tables;YEARS=T.years;NY=YEARS.length;AUTH=T.auth;TOPIC=T.topic;SUB=T.sub;KW=T.kw;LAYERS=T.layers.map(l=>({key:l[0],name:l[1]}));
+  const rk=['cdc','acc','ifac','lcss','auto','tac','sicon'];ORD=LAYERS.map((l,k)=>k).sort((a,b)=>rk.indexOf(LAYERS[a].key)-rk.indexOf(LAYERS[b].key));
+  const ix=(a,b)=>YEARS.map((y,i)=>y>=a&&y<=b?i:-1).filter(i=>i>=0);EARLY=ix(2015,2017);LATE=ix(2023,2025);
+  INST=T.inst.map(r=>({name:r[0],cc:r[1],type:r[2],oid:r[3],anc:r[4]||[]}));
+  const cci={};const ccOf=c=>{if(!(c in cci)){cci[c]=CC.length;CC.push(c)}return cci[c]};
+  INST.forEach(o=>{o.c=o.cc?ccOf(o.cc):-1});
+  ALLP=papers.map(r=>{
+    const au=[],ai=[],ad=[],ac=[],I=new Set(),D=new Set(),C=new Set();
+    for(const a of r[9]){const s=new Set(),d=[],cs=new Set();
+      for(let k=1;k<a.length;k++){const o=INST[a[k]];if(o.c>=0)cs.add(o.c);if(o.type!=='x'){d.push(a[k]);s.add(a[k]);for(const j of o.anc)s.add(j)}}
+      au.push(a[0]);ai.push([...s]);ad.push(d);ac.push([...cs]);s.forEach(i=>I.add(i));d.forEach(i=>D.add(i));cs.forEach(c=>C.add(c))}
+    const p={v:r[0],y:r[1],t:r[2],c:r[3],f:r[4],dp:r[5],ds:r[6],tp:r[7],kw:r[8],au,ai,ad,ac,I:[...I],D:[...D],C:[...C],A:[...new Set(au)],tl:r[2].toLowerCase()};
+    p.hs=norm(r[2]+' | '+au.map(a=>AUTH[a]).join(' | '));return p});
+}
+/* build the working set for the layers that are switched on */
+function activate(full){
+  P=ALLP.filter(p=>S.layers.has(p.v));
+  LIST={inst:INST.map(()=>[]),country:CC.map(()=>[]),author:AUTH.map(()=>[]),topic:TOPIC.map(()=>[]),kw:KW.map(()=>[])};
+  YT=new Array(NY).fill(0);YV=LAYERS.map(()=>new Array(NY).fill(0));
+  ALLP.forEach(p=>{YV[p.v][p.y]++});
+  P.forEach((p,pi)=>{YT[p.y]++;p.I.forEach(i=>LIST.inst[i].push(pi));p.C.forEach(c=>LIST.country[c].push(pi));p.A.forEach(a=>LIST.author[a].push(pi));if(p.tp>=0)LIST.topic[p.tp].push(pi);p.kw.forEach(k=>LIST.kw[k].push(pi))});
+  VY=[];YT.forEach((n,i)=>{if(n)VY.push(i)});RC.clear();for(const k in TR)delete TR[k];YS=null;
+  if(full||S.y1<VY[0]||S.y0>vLast()){S.y0=VY[0];S.y1=vLast()}else{S.y0=Math.max(S.y0,VY[0]);S.y1=Math.min(S.y1,vLast())}
+  NSEL=inRange();S.ppage=0}
+/* per-entity statistics inside the selected range */
+function stats(kind,id){
+  const L=LIST[kind][id],y0=S.y0,y1=S.y1;let n=0,fr=0,c=0,dn=0,first=0,last=0,intl=0,ya=99,yb=-1;const cs=[],vn=LAYERS.map(()=>0);const aus=kind==='inst'?new Set():null;
+  for(let q=0;q<L.length;q++){const p=P[L[q]];if(p.y<y0||p.y>y1)continue;n++;vn[p.v]++;c+=p.c;cs.push(p.c);if(p.y<ya)ya=p.y;if(p.y>yb)yb=p.y;const na=p.au.length;
+    if(kind==='inst'){let k=0;for(let a=0;a<na;a++)if(p.ai[a].includes(id)){k++;aus.add(p.au[a])}fr+=k/na;if(p.D.includes(id))dn++}
+    else if(kind==='country'){let k=0;for(let a=0;a<na;a++)if(p.ac[a].includes(id))k++;fr+=k/na;if(p.C.length>1)intl++}
+    else if(kind==='author'){fr+=1/na;if(p.au[0]===id)first++;if(na>1&&p.au[na-1]===id)last++}}
+  if(!n)return null;
+  cs.sort((a,b)=>b-a);let hh=0;while(hh<cs.length&&cs[hh]>=hh+1)hh++;
+  const r={id,n,c,h:hh,avg:c/n,ya,yb,fr:n,share:NSEL?n/NSEL:0};vn.forEach((x,k)=>{r['v'+k]=x});
+  if(kind==='inst'){r.fr=fr;r.dn=dn;r.na=aus.size}else if(kind==='country'){r.fr=fr;r.intl=intl/n}else if(kind==='author'){r.fr=fr;r.first=first;r.last=last}
+  if(kind==='topic'||kind==='kw')r.dl=delta(kind,id);
+  return r}
+const RC=new Map();
+function rank(kind){const k=kind+'|'+S.y0+'|'+S.y1;if(!RC.has(k)){if(RC.size>80)RC.clear();const out=[];const L=LIST[kind];for(let i=0;i<L.length;i++){if(!L[i].length)continue;const s=stats(kind,i);if(s)out.push(s)}out.sort((a,b)=>b.n-a.n||b.c-a.c);RC.set(k,out)}return RC.get(k)}
+const TR={};
+function trend(kind,id){const k=kind+id;if(!TR[k]){const v=new Array(NY).fill(0);for(const pi of LIST[kind][id])v[P[pi].y]++;TR[k]=v}return TR[k]}
+const shareTrend=(kind,id)=>trend(kind,id).map((v,i)=>YT[i]?100*v/YT[i]:0);
+const ysum=(ix,arr)=>ix.reduce((x,i)=>x+arr[i],0),canDelta=()=>ysum(EARLY,YT)>0&&ysum(LATE,YT)>0;
+function delta(kind,id){if(!canDelta())return 0;const v=trend(kind,id);return 100*(ysum(LATE,v)/ysum(LATE,YT)-ysum(EARLY,v)/ysum(EARLY,YT))}
+function inRange(){let n=0;for(let y=S.y0;y<=S.y1;y++)n+=YT[y];return n}
+function selPapers(){const out=[];for(const p of P)if(p.y>=S.y0&&p.y<=S.y1)out.push(p);return out}
+/* per-year headline numbers, computed once */
+let YS=null;
+function yearStats(){if(YS)return YS;const keep=[S.y0,S.y1];YS=new Array(NY).fill(null);
+  for(const y of VY){S.y0=S.y1=y;NSEL=YT[y];const ps=selPapers();const au=new Set(),ins=new Set(),cs=new Set();let na=0,intl=0,known=0,ind=0,solo=0,best=null;
+    for(const p of ps){p.au.forEach(a=>au.add(a));p.D.forEach(i=>ins.add(i));p.C.forEach(c=>cs.add(c));na+=p.au.length;if(p.C.length){known++;if(p.C.length>1)intl++}if(p.D.some(i=>INST[i].type==='c'))ind++;if(p.au.length===1)solo++;if(!best||p.c>best.c)best=p}
+    const topU=rank('inst').find(r=>INST[r.id].type==='e'),topT=rank('topic')[0];
+    YS[y]={n:ps.length,au:au.size,ins:ins.size,cs:cs.size,team:na/ps.length,intl:known?intl/known:0,ind:ind/ps.length,solo:solo/ps.length,topU,topT,best}}
+  S.y0=keep[0];S.y1=keep[1];NSEL=inRange();return YS}
+
+/* ---------------------------------------------------------------- small charts */
+function spark(vals,w=88,hg=24,zero=true){const vv=VY.map(i=>vals[i]||0),max=Math.max(...vv,1e-9),min=zero?0:Math.min(...vv),a=VY[0],span=Math.max(1,vLast()-a),px=i=>3+(i-a)*(w-6)/span,py=v=>hg-4-((v-min)/((max-min)||1))*(hg-9);
+  const pts=VY.map(i=>[px(i),py(vals[i]||0),i]),path=q=>q.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join('');
+  const s=sv('svg',{class:'spark',viewBox:`0 0 ${w} ${hg}`,width:w,height:hg,'aria-hidden':'true'});if(pts.length>1)s.append(sv('path',{d:path(pts),class:'sp-all'}));
+  const seg=pts.filter(p=>p[2]>=S.y0&&p[2]<=S.y1);if(seg.length>1){if(zero)s.append(sv('path',{d:path(seg)+`L${seg[seg.length-1][0].toFixed(1)} ${hg-1}L${seg[0][0].toFixed(1)} ${hg-1}Z`,class:'sp-area'}));s.append(sv('path',{d:path(seg),class:'sp-sel'}))}
+  const e=seg[seg.length-1];if(e)s.append(sv('circle',{cx:e[0],cy:e[1],r:2.6,class:'sp-dot'}));return s}
+function ticksFor(max,intOnly){if(!(max>0))max=1;const raw=max/4,mag=Math.pow(10,Math.floor(Math.log10(raw))),m=raw/mag;let step=(m<=1?1:m<=2?2:m<=2.5?2.5:m<=5?5:10)*mag;if(intOnly&&step<1)step=1;if(intOnly&&step===2.5)step=5;
+  const top=Math.ceil(max/step-1e-9)*step,vals=[];for(let x=0;x<=top+step/2;x+=step)vals.push(+x.toFixed(6));return{max:top,vals,step}}
+function lineChart(box,cfg){box.textContent='';const W=Math.max(280,box.clientWidth||600),H=cfg.h||270,se=cfg.series;
+  if(!se.length){box.append(el('p',{class:'empty'},t('none')));return}
+  const a0=VY[0],zL=vLast(),span=Math.max(1,zL-a0);
+  const tk=ticksFor(Math.max(...se.flatMap(s=>VY.map(i=>s.vals[i]))),cfg.int),fmt=v=>cfg.int?fi(v):(tk.step<1?v.toFixed(tk.step<0.1?2:1):String(v))+(cfg.unit||'');
+  const m={l:46,r:18,t:12,b:26};const Y=v=>m.t+(1-v/tk.max)*(H-m.t-m.b);
+  let direct=se.length<=4&&W>=760;
+  if(direct){const ends=se.map(s=>Y(s.vals[zL])).sort((a,b)=>a-b);for(let i=1;i<ends.length;i++)if(ends[i]-ends[i-1]<15)direct=false}
+  if(direct)m.r=Math.min(240,Math.max(...se.map(s=>s.name.length))*6.6+22);
+  const X=i=>m.l+(i-a0)*(W-m.l-m.r)/span;
+  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',height:H,role:'img','aria-label':cfg.title,tabindex:0});
+  if(!(S.y0===a0&&S.y1===zL))g.append(sv('rect',{x:X(S.y0)-10,y:m.t,width:X(S.y1)-X(S.y0)+20,height:H-m.t-m.b,class:'band',rx:4}));
+  tk.vals.forEach(v=>{g.append(sv('line',{x1:m.l,x2:W-m.r,y1:Y(v),y2:Y(v),class:v===0?'axis-l':'grid-l'}),sv('text',{x:m.l-8,y:Y(v)+4,'text-anchor':'end'},fmt(v)))});
+  for(let i=a0;i<=zL;i++){if((W-m.r)<560&&(i-a0)%2)continue;g.append(sv('text',{x:X(i),y:H-7,'text-anchor':'middle'},YEARS[i]))}
+  se.forEach(s=>{const col=`var(--s${s.slot+1})`;if(VY.length>1)g.append(sv('path',{d:VY.map((i,k)=>(k?'L':'M')+X(i).toFixed(1)+' '+Y(s.vals[i]).toFixed(1)).join(''),fill:'none',style:`stroke:${col}`,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'}));
+    (VY.length<span+1?VY:[zL]).forEach(i=>g.append(sv('circle',{cx:X(i),cy:Y(s.vals[i]),r:4,style:`fill:${col};stroke:var(--surface)`,'stroke-width':2})));
+    if(direct)g.append(sv('text',{x:X(zL)+10,y:Y(s.vals[zL])+4,class:'dl'},s.name.length>32?s.name.slice(0,31)+'…':s.name))});
+  const xh=sv('line',{y1:m.t,y2:H-m.b,class:'xh',visibility:'hidden'}),dots=sv('g');g.append(xh,dots);
+  let cur=-1;const at=(k,cx,cy)=>{cur=k;const i=VY[k];xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');dots.textContent='';
+    se.forEach(s=>dots.append(sv('circle',{cx:X(i),cy:Y(s.vals[i]),r:4,style:`fill:var(--s${s.slot+1});stroke:var(--surface)`,'stroke-width':2})));
+    const rows=[...se].sort((a,b)=>b.vals[i]-a.vals[i]).map(s=>tipRow(cfg.int?fi(s.vals[i]):s.vals[i].toFixed(2)+(cfg.unit||''),s.name,`var(--s${s.slot+1})`));
+    showTip([el('div',{class:'th'},YEARS[i]),...rows],cx,cy)};
+  const off=()=>{cur=-1;xh.setAttribute('visibility','hidden');dots.textContent='';hideTip()};
+  g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect(),xi=a0+((e.clientX-r.left)*W/r.width-m.l)/((W-m.l-m.r)/span);let k=0;VY.forEach((i,q)=>{if(Math.abs(i-xi)<Math.abs(VY[k]-xi))k=q});at(k,e.clientX,e.clientY)});
+  g.addEventListener('pointerleave',off);g.addEventListener('blur',off);
+  g.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const k=Math.max(0,Math.min(VY.length-1,(cur<0?VY.length-1:cur)+(e.key==='ArrowLeft'?-1:1))),r=g.getBoundingClientRect();at(k,r.left+X(VY[k])*r.width/W,r.top+r.height/3)});
+  box.append(g)}
+function seriesTable(box,cfg){box.textContent='';const f=v=>cfg.int?fi(v):v.toFixed(2)+(cfg.unit||'');
+  box.append(el('div',{class:'tw'},el('table',null,el('thead',null,el('tr',null,el('th',null,t('cName')),VY.map(i=>el('th',{class:'r'},YEARS[i])))),
+    el('tbody',null,cfg.series.map(s=>el('tr',null,el('td',null,el('i',{style:{display:'inline-block',width:'12px',height:'3px',borderRadius:'2px',background:`var(--s${s.slot+1})`,marginRight:'7px',verticalAlign:'middle'}}),s.name),VY.map(i=>el('td',{class:'r'},f(s.vals[i])))))))))}
+function chartCard(cfg){const body=el('div',null);let mode='chart';
+  const draw=()=>{mode==='chart'?lineChart(body,cfg):seriesTable(body,cfg)};
+  const tg=el('button',{class:'btn sm',type:'button',onclick:()=>{mode=mode==='chart'?'table':'chart';tg.textContent=t(mode==='chart'?'showTable':'showChart');draw()}},t('showTable'));
+  const card=el('section',{class:'card'},el('div',{class:'chead'},el('div',null,el('h3',null,cfg.title),cfg.note&&el('p',{class:'note'},cfg.note)),tg),
+    el('div',{class:'legend'},cfg.series.map(s=>el('span',{class:'lg'},el('i',{style:{background:`var(--s${s.slot+1})`}}),s.name,cfg.onRemove&&el('button',{type:'button','aria-label':'Remove '+s.name,onclick:()=>cfg.onRemove(s.id)},'×')))),body);
+  charts.push(draw);requestAnimationFrame(draw);return card}
+function yearBars(vals){const a0=VY[0],N=vLast()-a0+1,W=520,H=150,m={l:8,r:8,t:18,b:22},vv=VY.map(i=>vals[i]),max=Math.max(...vv,1),cw=(W-m.l-m.r)/N,bw=Math.min(24,cw*0.6),X=i=>m.l+(i-a0+.5)*cw,Y=v=>m.t+(1-v/max)*(H-m.t-m.b),peak=VY[vv.indexOf(Math.max(...vv))];
+  const g=sv('svg',{viewBox:`0 0 ${W} ${H}`,width:'100%',role:'img','aria-label':t('dYears')});g.append(sv('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,class:'axis-l'}));
+  for(let i=a0;i<=vLast();i++)g.append(sv('text',{x:X(i),y:H-7,'text-anchor':'middle'},"'"+String(YEARS[i]).slice(2)));
+  VY.forEach(i=>{const v=vals[i],x=X(i)-bw/2,y=Y(v),hh=H-m.b-y,on=i>=S.y0&&i<=S.y1,r=Math.min(4,hh);
+    if(v>0)g.append(sv('path',{d:`M${x} ${H-m.b}V${y+r}Q${x} ${y} ${x+r} ${y}H${x+bw-r}Q${x+bw} ${y} ${x+bw} ${y+r}V${H-m.b}Z`,style:`fill:${on?'var(--accent)':'var(--mute)'}`}));
+    if(i===peak&&v>0)g.append(sv('text',{x:X(i),y:y-5,'text-anchor':'middle'},v));
+    const hit=sv('rect',{x:X(i)-cw/2,y:0,width:cw,height:H,fill:'transparent',tabindex:0},sv('title',null,YEARS[i]+': '+v));
+    const show=e=>{const r=hit.getBoundingClientRect();showTip([el('div',{class:'th'},YEARS[i]),tipRow(fi(v),t('cPapers'))],e.clientX||r.left+r.width/2,e.clientY||r.top+20)};
+    hit.addEventListener('pointermove',show);hit.addEventListener('focus',show);hit.addEventListener('pointerleave',hideTip);hit.addEventListener('blur',hideTip);g.append(hit)});
+  return g}
+
+/* ---------------------------------------------------------------- edition strip */
+let dragA=-1,byMouse=false;
+function setRange(a,b,keep){const lo=VY[0],hi=vLast();S.y0=Math.max(lo,Math.min(a,b));S.y1=Math.min(hi,Math.max(a,b));if(S.y0>S.y1)S.y0=S.y1;NSEL=inRange();S.ppage=0;if(!keep)render()}
+function toggleLayer(k){const L=new Set(S.layers);if(L.has(k)){if(L.size===1)return;L.delete(k)}else L.add(k);const full=S.y0===VY[0]&&S.y1===vLast();S.layers=L;store.set('cdc-layers',act().map(i=>LAYERS[i].key).join(','));activate(full);dragA=-1;render()}
+function renderStrip(){const g=$('sgrid'),zh=S.lang==='zh',cdc=S.layers.has(0);g.textContent='';const max=Math.max(...YT,1);
+  const lay=$('layers');lay.textContent='';lay.append(el('span',{class:'cap'},t('layers')),...ORD.map(k=>[LAYERS[k].key==='lcss'&&el('span',{class:'sep'}),el('button',{type:'button',class:'chip'+(S.layers.has(k)?' on':''),'aria-pressed':String(S.layers.has(k)),onclick:()=>toggleLayer(k)},LAYERS[k].name,el('span',{class:'num',style:{marginLeft:'6px',color:'var(--ink3)'}},fi(YV[k].reduce((a,b)=>a+b,0))))]).flat().filter(Boolean),el('span',{class:'sub2'},t('layerNote')));
+  YEARS.forEach((yr,i)=>{const dis=!YT[i],on=!dis&&i>=S.y0&&i<=S.y1,parts=act().map(k=>LAYERS[k].name+' '+fi(YV[k][i])).join(' · ');
+    g.append(el('button',{type:'button',class:'ed'+(on?' on':''),disabled:dis,title:yr+' — '+parts,'aria-pressed':String(on),'aria-label':yr+': '+parts,
+      onpointerdown:e=>{if(e.pointerType!=='mouse'||e.button!==0)return;byMouse=true;if(e.shiftKey&&dragA>=0){setRange(dragA,i);return}dragA=i;setRange(i,i,true);g.dataset.drag='1';renderStrip()},
+      onpointerenter:()=>{if(g.dataset.drag==='1'&&dragA>=0&&!(S.y0===Math.min(dragA,i)&&S.y1===Math.max(dragA,i))){setRange(dragA,i,true);renderStrip()}},
+      onclick:e=>{if(byMouse){byMouse=false;return}if(e.shiftKey&&dragA>=0)setRange(dragA,i);else{dragA=i;setRange(i,i)}}},
+      el('span',{class:'yr'},yr),el('span',{class:'col'},el('i',dis?null:{style:{height:Math.max(2,Math.round(60*YT[i]/max))+'px'}})),el('span',{class:'ct'},dis?'—':fi(YT[i])),
+      cdc&&el('span',{class:'city'},ED[yr]?[(zh?'第 '+ED[yr][0]+' 屆':ED[yr][0]+'th')+' ',el('br'),ED[yr][1+li()]]:t('pending'))))});
+  const fill=(sel,v)=>{sel.textContent='';for(let i=VY[0];i<=vLast();i++)sel.append(el('option',{value:i,selected:i===v},YEARS[i]))};fill($('y-from'),S.y0);fill($('y-to'),S.y1);
+  $('y-sum').textContent=t('sum',VY.filter(i=>i>=S.y0&&i<=S.y1).length,fi(NSEL));$('y-all').disabled=S.y0===VY[0]&&S.y1===vLast()}
+addEventListener('pointerup',()=>{const g=$('sgrid');if(g.dataset.drag==='1'){g.dataset.drag='';render()}setTimeout(()=>{byMouse=false},0)});
+
+/* ---------------------------------------------------------------- ranking tables */
+function sortRows(rows,key,dir,kind){const nm=kindName[kind];const val=key==='name'?r=>norm(nm(r.id)):r=>r[key];return [...rows].sort((a,b)=>{const x=val(a),y=val(b);return (x<y?-1:x>y?1:0)*dir||b.n-a.n})}
+function picks(kind){if(!S.sel[kind])S.sel[kind]=new Map();return S.sel[kind]}
+function togglePick(kind,id){const m=picks(kind);if(m.has(id))m.delete(id);else{if(m.size>=8)return;const used=new Set(m.values());let s=0;while(used.has(s))s++;m.set(id,s)}render()}
+function seedPicks(kind,rows){const m=picks(kind);if(m._seeded)return;m._seeded=true;rows.slice(0,5).forEach((r,i)=>m.set(r.id,i))}
+function copyRows(btn,head,rows){const txt=[head.join('\t'),...rows.map(r=>r.join('\t'))].join('\n');const done=k=>{const o=btn.textContent;btn.textContent=t(k);setTimeout(()=>{btn.textContent=t('copy')},1400)};
+  try{navigator.clipboard.writeText(txt).then(()=>done('copied'),()=>done('copyFail'))}catch(e){done('copyFail')}}
+function rankTable(kind,rows,cols,note){const v=S.view[kind],m=picks(kind),nm=kindName[kind];
+  const sorted=sortRows(rows,v.sort,v.dir,kind);sorted.forEach((r,i)=>{r._rk=i+1});
+  const q=norm(v.q.trim()),shown=q?sorted.filter(r=>norm(nm(r.id)).includes(q)):sorted,vis=shown.slice(0,v.limit),maxN=Math.max(...vis.map(r=>r.n),1);
+  const th=c=>{const act=v.sort===c.key;return el('th',{class:c.num?'r':null,'aria-sort':act?(v.dir<0?'descending':'ascending'):null},c.nosort?c.label:el('button',{type:'button',onclick:()=>{if(act)v.dir=-v.dir;else{v.sort=c.key;v.dir=c.key==='name'?1:-1}render()}},c.label+(act?(v.dir<0?' ↓':' ↑'):'')))};
+  const body=vis.map(r=>el('tr',{class:m.has(r.id)?'sel':null},
+    el('td',null,el('button',{type:'button',class:'pick','aria-pressed':String(m.has(r.id)),'aria-label':t('cChart')+': '+nm(r.id),style:m.has(r.id)?{background:`var(--s${m.get(r.id)+1})`}:null,onclick:()=>togglePick(kind,r.id)})),
+    el('td',{class:'rk'},r._rk),
+    cols.map(c=>c.key==='name'?el('td',null,el('button',{type:'button',class:'lnk',onclick:()=>openDrawer(kind,r.id)},nm(r.id)),c.extra&&c.extra(r)):
+      c.key==='tr'?el('td',null,spark(c.vals(r))):el('td',{class:'r'},c.fmt(r),c.bar&&el('span',{class:'mbar',style:{width:Math.max(2,Math.round(64*r.n/maxN))+'px'}})))));
+  const cp=el('button',{class:'btn sm',type:'button',onclick:()=>copyRows(cp,['#',...cols.filter(c=>c.key!=='tr').map(c=>c.label)],sorted.map(r=>[r._rk,...cols.filter(c=>c.key!=='tr').map(c=>c.key==='name'?nm(r.id):c.fmt(r))]))},t('copy'));
+  return el('section',{class:'card'},el('div',{class:'ctl'},controls(kind),el('span',{class:'sub2 sp'},t('nRows',fi(shown.length))),cp),note&&el('p',{class:'note',style:{marginBottom:'10px'}},note),
+    vis.length?el('div',{class:'tw'},el('table',null,el('thead',null,el('tr',null,el('th',null,t('cChart')),el('th',null,'#'),cols.map(th))),el('tbody',null,body))):el('p',{class:'empty'},t('none')),
+    shown.length>v.limit&&el('p',{style:{margin:'12px 0 0'}},el('button',{class:'more',type:'button',onclick:()=>{v.limit+=50;render()}},t('showMore',Math.min(50,shown.length-v.limit)))))}
+function controls(kind){const v=S.view[kind];const inp=el('input',{type:'search',id:'q-'+kind,placeholder:t('search'),'aria-label':t('search'),value:v.q,oninput:e=>{v.q=e.target.value;v.limit=50;clearTimeout(inp._t);inp._t=setTimeout(()=>{render();const n=$('q-'+kind);if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},180)}});
+  const out=[inp];
+  if(kind==='inst'){out.push(el('select',{id:'f-type','aria-label':t('tyAll'),onchange:e=>{v.type=e.target.value;v.limit=50;render()}},[['e','tyE'],['all','tyAll'],['r','tyR'],['c','tyC']].map(o=>el('option',{value:o[0],selected:v.type===o[0]},t(o[1])))));
+    const cs=rank('country');out.push(el('select',{id:'f-cc','aria-label':t('ccAll'),onchange:e=>{v.cc=e.target.value;v.limit=50;render()}},el('option',{value:''},t('ccAll')),cs.map(r=>el('option',{value:CC[r.id],selected:v.cc===CC[r.id]},ccName(r.id)))))}
+  return out}
+const COLS={
+  n:()=>({key:'n',label:t('cPapers'),num:1,bar:1,fmt:r=>fi(r.n)}),share:()=>({key:'share',label:t('cShare'),num:1,fmt:r=>pc(r.share)}),fr:()=>({key:'fr',label:t('cFrac'),num:1,fmt:r=>f1(r.fr)}),
+  c:()=>({key:'c',label:t('cCites'),num:1,fmt:r=>fi(r.c)}),avg:()=>({key:'avg',label:t('cAvg'),num:1,fmt:r=>f1(r.avg)}),h:()=>({key:'h',label:t('cH'),num:1,fmt:r=>r.h}),
+  tr:(kind,share)=>({key:'tr',label:t('cTrend'),nosort:1,vals:r=>share?shareTrend(kind,r.id):trend(kind,r.id)}),
+  dl:()=>({key:'dl',label:t('cDelta'),num:1,fmt:r=>(r.dl>0?'▲ +':r.dl<0?'▼ −':'')+Math.abs(r.dl).toFixed(2)})};
+function seriesFor(kind,share){const m=picks(kind);return [...m.entries()].sort((a,b)=>a[1]-b[1]).map(([id,slot])=>({id,slot,name:kindName[kind](id),vals:share?shareTrend(kind,id):trend(kind,id)}))}
+const layerCols=()=>multi()?act().map(k=>({key:'v'+k,label:LAYERS[k].name,num:1,fmt:r=>fi(r['v'+k]||0)})):[];
+const trendCard=(kind,share)=>chartCard({title:t(share?'chShare':'chCount'),note:t('chNote'),series:seriesFor(kind,share),unit:share?'%':'',int:!share,onRemove:id=>togglePick(kind,id)});
+
+/* ---------------------------------------------------------------- views */
+function affHist(a){const m=new Map(),ps=[];let ly=-1;
+  for(const pi of LIST.author[a]){const p=P[pi];if(p.y<S.y0||p.y>S.y1)continue;p.au.forEach((x,k)=>{if(x===a&&p.ad[k].length){if(p.y>ly)ly=p.y;ps.push([p.y,p.ad[k]])}})}
+  if(ly<0)return null;
+  for(const[y,d]of ps)for(const i of d){const o=m.get(i)||{i,n:0,a:y,b:y,w:INST[i].type==='e'?.01:0};o.n++;if(y<o.a)o.a=y;if(y>o.b)o.b=y;o.w+=Math.pow(.5,ly-y);m.set(i,o)}
+  /* w: papers weighted by recency (halving per year), so one odd record does not displace the home institution */
+  const all=[...m.values()].sort((x,y)=>y.w-x.w||y.b-x.b||y.n-x.n),cur=all[0],rel=i=>INST[i].anc.includes(cur.i)||INST[cur.i].anc.includes(i);
+  return{cur,all,prev:all.filter(o=>o!==cur&&o.n>=2&&o.b<=cur.a&&o.a<cur.a&&!rel(o.i)).sort((x,y)=>y.b-x.b||y.n-x.n)}}
+const span=o=>o.a===o.b?String(YEARS[o.a]):YEARS[o.a]+'–'+String(YEARS[o.b]).slice(2);
+function viewInst(){const v=S.view.inst;let rows=rank('inst').filter(r=>{const o=INST[r.id];if(v.cc&&o.cc!==v.cc)return false;return v.type==='all'||(v.type==='e'?o.type==='e':v.type==='c'?o.type==='c':o.type!=='e'&&o.type!=='c')});
+  seedPicks('inst',rows);
+  const cols=[{key:'name',label:t('cName'),extra:r=>{const o=INST[r.id];return [el('span',{class:'tag'},o.cc||'—'),v.type!=='e'&&el('span',{class:'tag'},t('t'+o.type)),r.dn<r.n/2&&el('span',{class:'tag'},t('umb'))]}},
+    COLS.n(),...layerCols(),COLS.fr(),COLS.c(),COLS.avg(),{key:'na',label:t('cAuthors'),num:1,fmt:r=>fi(r.na)},COLS.h(),COLS.tr('inst')];
+  return el('div',{class:'stack'},trendCard('inst',false),rankTable('inst',rows,cols,t('instNote')))}
+function viewCountry(){const rows=rank('country');seedPicks('country',rows);
+  const cols=[{key:'name',label:t('cName'),extra:r=>el('span',{class:'tag'},CC[r.id])},COLS.n(),...layerCols(),COLS.share(),COLS.fr(),COLS.c(),COLS.avg(),{key:'intl',label:t('cIntl'),num:1,fmt:r=>pc(r.intl)},COLS.tr('country',true)];
+  return el('div',{class:'stack'},trendCard('country',true),rankTable('country',rows,cols))}
+function viewAuthor(){const rows=rank('author');seedPicks('author',rows);
+  const cols=[{key:'name',label:t('cName'),extra:r=>{const h=affHist(r.id);return h&&el('div',{class:'sub2'},INST[h.cur.i].name,h.prev.length?(S.lang==='zh'?'（':' (')+t('prev')+h.prev.slice(0,2).map(o=>INST[o.i].name).join(S.lang==='zh'?'、':', ')+(S.lang==='zh'?'）':')'):null)}},COLS.n(),...layerCols(),COLS.fr(),{key:'first',label:t('cFirst'),num:1,fmt:r=>r.first},{key:'last',label:t('cLast'),num:1,fmt:r=>r.last},COLS.c(),COLS.h(),
+    {key:'ya',label:t('cActive'),num:1,fmt:r=>r.ya===r.yb?YEARS[r.ya]:YEARS[r.ya]+'–'+String(YEARS[r.yb]).slice(2)},COLS.tr('author')];
+  return el('div',{class:'stack'},trendCard('author',false),rankTable('author',rows,cols,t('authNote')))}
+function moverCard(kind,minN){const el2=[];LIST[kind].forEach((L,id)=>{if(L.length>=minN)el2.push({id,dl:delta(kind,id)})});
+  const up=[...el2].sort((a,b)=>b.dl-a.dl).slice(0,6),dn=[...el2].sort((a,b)=>a.dl-b.dl).slice(0,6);
+  const lst=(title,arr)=>el('div',null,el('div',{class:'cap'},title),el('ul',{class:'lb'},arr.map(r=>el('li',null,el('button',{type:'button',class:'lnk',onclick:()=>openDrawer(kind,r.id)},kindName[kind](r.id)),el('span',{style:{display:'inline-flex',gap:'10px',alignItems:'center'}},spark(shareTrend(kind,r.id),72,20),el('span',{class:'num'},(r.dl>0?'+':'−')+Math.abs(r.dl).toFixed(2)))))));
+  return el('section',{class:'card'},el('div',{class:'grid g2'},lst(t('rise'),up),lst(t('fall'),dn)),el('p',{class:'note',style:{marginTop:'12px'}},t('riseNote',minN)))}
+function termSeries(term){const alts=term.toLowerCase().split('|').map(s=>s.trim()).filter(Boolean),v=new Array(NY).fill(0);if(alts.length)for(const p of P)if(alts.some(a=>p.tl.includes(a)))v[p.y]++;return v}
+function viewTerms(){const add=x=>{x=x.trim();if(!x||S.terms.includes(x)||S.terms.length>=8)return;S.terms.push(x);render()};
+  const counts=S.terms.map(termSeries),series=S.terms.map((x,i)=>({id:x,slot:i,name:x,vals:counts[i].map((v,y)=>YT[y]?100*v/YT[y]:0)}));
+  const inp=el('input',{type:'text',id:'term-in',placeholder:t('termPh'),'aria-label':t('termPh'),onkeydown:e=>{if(e.key==='Enter'){add(inp.value);setTimeout(()=>{const n=$('term-in');n&&n.focus()},0)}}});
+  return el('div',{class:'stack'},
+    el('section',{class:'card'},el('div',{class:'ctl'},inp,el('button',{class:'btn',type:'button',onclick:()=>add(inp.value)},t('termAdd')),el('span',{class:'sub2'},t('termNote'))),
+      el('div',{class:'cap',style:{marginBottom:'6px'}},t('termPre')),el('div',{class:'chips'},PRESETS.map(x=>el('button',{type:'button',class:'chip'+(S.terms.includes(x)?' on':''),'aria-pressed':String(S.terms.includes(x)),onclick:()=>{if(S.terms.includes(x)){S.terms=S.terms.filter(y=>y!==x);render()}else add(x)}},x)))),
+    chartCard({title:t('termTitle'),series,unit:'%',onRemove:id=>{S.terms=S.terms.filter(y=>y!==id);render()}}),
+    el('section',{class:'card'},el('h3',null,t('termCount')),el('div',{class:'tw',style:{marginTop:'8px'}},el('table',null,el('thead',null,el('tr',null,el('th',null,t('term')),VY.map(i=>el('th',{class:'r'},YEARS[i])),el('th',{class:'r'},t('total')))),
+      el('tbody',null,S.terms.map((x,i)=>el('tr',null,el('td',null,x),VY.map(y=>el('td',{class:'r'+(y<S.y0||y>S.y1?' dimc':'')},counts[i][y])),el('td',{class:'r'},fi(counts[i].reduce((a,b)=>a+b,0))))))))))}
+function viewTopics(){const modes=el('div',{class:'seg',role:'group',style:{alignSelf:'flex-start'}},[['topic','mTopic'],['kw','mKw'],['terms','mTerm']].map(o=>el('button',{type:'button','aria-pressed':String(S.tmode===o[0]),onclick:()=>{S.tmode=o[0];render()}},t(o[1]))));
+  if(S.tmode==='terms')return el('div',{class:'stack'},modes,viewTerms());
+  const kind=S.tmode,rows=rank(kind);seedPicks(kind,rows);
+  const cols=[{key:'name',label:t('cName'),extra:kind==='topic'?r=>el('div',{class:'sub2'},SUB[TOPIC[r.id][1]][0]):null},COLS.n(),...layerCols(),COLS.share(),...(canDelta()?[COLS.dl()]:[]),COLS.c(),COLS.avg(),COLS.tr(kind,true)];
+  return el('div',{class:'stack'},modes,trendCard(kind,true),canDelta()?moverCard(kind,kind==='topic'?30:40):null,rankTable(kind,rows,cols,t(kind==='topic'?'topicNote':'kwNote')))}
+
+function tile(label,val,vals,sub){return el('section',{class:'card tile'},el('div',{class:'cap'},label),el('div',{class:'row'},el('div',{class:'val'},val),spark(vals,116,34,false)),el('div',{class:'sub'},sub||t('perEd')))}
+function board(title,kind,rows,tab,valf){const top=rows.slice(0,5),max=Math.max(...top.map(r=>r.n),1);
+  return el('section',{class:'card'},el('div',{class:'chead',style:{marginBottom:0}},el('h3',null,title),el('button',{class:'more',type:'button',onclick:()=>go(tab)},t('seeAll')+' →')),
+    el('ol',{class:'lb'},top.map(r=>el('li',null,el('button',{type:'button',class:'lnk',onclick:()=>openDrawer(kind,r.id)},kindName[kind](r.id)),el('span',{class:'num'},valf?valf(r):fi(r.n)),el('span',{class:'bar'},el('i',{style:{width:(100*r.n/max).toFixed(1)+'%'}}))))))}
+function viewOverview(){const ys=yearStats(),ps=selPapers(),ra=rank('author'),ri=rank('inst'),rc=rank('country'),rt=rank('topic');
+  let na=0,intl=0,known=0,ind=0,solo=0;for(const p of ps){na+=p.au.length;if(p.C.length){known++;if(p.C.length>1)intl++}if(p.D.some(i=>INST[i].type==='c'))ind++;if(p.au.length===1)solo++}
+  const nInst=ri.filter(r=>r.dn>0).length,n=ps.length||1,col=k=>ys.map(y=>y?y[k]:0),cdc=S.layers.has(0),zh=S.lang==='zh';
+  const tiles=el('div',{class:'grid g4'},tile(t('kPapers'),fi(ps.length),col('n')),tile(t('kAuthors'),fi(ra.length),col('au')),tile(t('kInst'),fi(nInst),col('ins')),tile(t('kCountries'),fi(rc.length),col('cs')),
+    tile(t('kTeam'),(na/n).toFixed(2),col('team')),tile(t('kIntl'),pc(known?intl/known:0),col('intl')),tile(t('kInd'),pc(ind/n),col('ind')),tile(t('kSolo'),pc(solo/n),col('solo')));
+  const boards=el('div',{class:'grid g2'},board(t('lbInst'),'inst',ri.filter(r=>INST[r.id].type==='e'),'institutions'),board(t('lbAuthor'),'author',ra,'authors'),board(t('lbTopic'),'topic',rt,'topics',r=>pc(r.share)),board(t('lbCountry'),'country',rc,'countries',r=>pc(r.share)));
+  const tb=el('section',{class:'card'},el('h3',null,t('edTable')),el('p',{class:'note'},t('edNote')),el('div',{class:'tw',style:{marginTop:'8px'}},el('table',{style:{minWidth:(1040+70*(multi()?S.layers.size:0))+'px'}},
+    el('thead',null,el('tr',null,el('th',null,t('cYear')),cdc&&el('th',null,t('cEd')),el('th',{class:'r'},t('kPapers')),multi()&&act().map(k=>el('th',{class:'r'},LAYERS[k].name)),[['kAuthors',1],['kInst',1],['kCountries',1],['kTeam',1],['kIntl',1],['kInd',1],['cTopU'],['cTopT']].map(c=>el('th',{class:c[1]?'r':null},t(c[0]))))),
+    el('tbody',null,VY.map(i=>{const y=ys[i],yr=YEARS[i];return el('tr',{class:i<S.y0||i>S.y1?'dim':null},el('td',null,el('button',{type:'button',class:'lnk num',onclick:()=>{dragA=i;setRange(i,i)}},yr)),cdc&&el('td',null,ED[yr]&&YV[0][i]?(zh?'第 '+ED[yr][0]+' 屆 · ':ED[yr][0]+'th · ')+ED[yr][1+li()]:'—'),
+      el('td',{class:'r'},fi(y.n)),multi()&&act().map(k=>el('td',{class:'r'},fi(YV[k][i]))),el('td',{class:'r'},fi(y.au)),el('td',{class:'r'},fi(y.ins)),el('td',{class:'r'},y.cs),el('td',{class:'r'},y.team.toFixed(2)),el('td',{class:'r'},pc(y.intl)),el('td',{class:'r'},pc(y.ind)),
+      el('td',null,y.topU&&el('button',{type:'button',class:'lnk',onclick:()=>openDrawer('inst',y.topU.id)},INST[y.topU.id].name),y.topU&&el('span',{class:'sub2 num'},' '+y.topU.n)),
+      el('td',null,y.topT&&el('button',{type:'button',class:'lnk',onclick:()=>openDrawer('topic',y.topT.id)},TOPIC[y.topT.id][0]),y.topT&&el('span',{class:'sub2 num'},' '+y.topT.n)))})))));
+  return el('div',{class:'stack'},tiles,boards,tb)}
+
+function paperRow(p,k){const A=p.au,shown=A.slice(0,8);
+  return el('tr',null,el('td',{class:'rk'},k),el('td',null,el('div',{class:'pt'},el('a',{href:doiUrl(p),target:'_blank',rel:'noopener'},p.t)),
+    el('div',{class:'pa'},multi()&&el('span',{class:'tag',style:{margin:'0 6px 0 0'}},LAYERS[p.v].name),shown.map((a,i)=>[i?', ':'',el('button',{type:'button',class:'lnk',onclick:()=>openDrawer('author',a)},AUTH[a])]),A.length>8&&' '+t('etal',A.length-8),p.tp>=0&&[' · ',el('button',{type:'button',class:'lnk',onclick:()=>openDrawer('topic',p.tp)},TOPIC[p.tp][0])])),
+    el('td',{class:'r'},YEARS[p.y]),el('td',{class:'r'},fi(p.c)),el('td',{class:'r'},p.f<0?'—':p.f.toFixed(1)))}
+function filteredPapers(){const f=S.pf,q=norm(S.pq.trim()).split(/\s+/).filter(Boolean);let ps;
+  if(f){ps=LIST[f.kind][f.id].map(i=>P[i]).filter(p=>p.y>=S.y0&&p.y<=S.y1)}else ps=selPapers();
+  if(q.length)ps=ps.filter(p=>q.every(w=>p.hs.includes(w)));
+  const s=S.psort;ps.sort(s==='c'?(a,b)=>b.c-a.c:s==='f'?(a,b)=>b.f-a.f||b.c-a.c:s==='yn'?(a,b)=>b.y-a.y||b.c-a.c:(a,b)=>a.y-b.y||b.c-a.c);return ps}
+function viewPapers(){const ps=filteredPapers(),per=50,pages=Math.max(1,Math.ceil(ps.length/per));if(S.ppage>=pages)S.ppage=pages-1;const pg=ps.slice(S.ppage*per,S.ppage*per+per);
+  const inp=el('input',{type:'search',id:'q-papers',placeholder:t('pSearch'),'aria-label':t('pSearch'),value:S.pq,oninput:e=>{S.pq=e.target.value;S.ppage=0;clearTimeout(inp._t);inp._t=setTimeout(()=>{render();const n=$('q-papers');if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},200)}});
+  const nav=()=>el('div',{class:'ctl',style:{margin:'12px 0 0'}},el('button',{class:'btn sm',type:'button',disabled:S.ppage===0,onclick:()=>{S.ppage--;render();scrollTo({top:$('main').offsetTop-50})}},'← '+t('pPrev')),el('button',{class:'btn sm',type:'button',disabled:S.ppage>=pages-1,onclick:()=>{S.ppage++;render();scrollTo({top:$('main').offsetTop-50})}},t('pNext')+' →'),el('span',{class:'sub2 num'},t('pPage',S.ppage+1,pages,fi(ps.length))));
+  return el('section',{class:'card'},el('div',{class:'ctl'},inp,el('label',{for:'p-sort',class:'sub2'},t('pSort')),el('select',{id:'p-sort',onchange:e=>{S.psort=e.target.value;S.ppage=0;render()}},[['c','sC'],['f','sF'],['yn','sYn'],['yo','sYo']].map(o=>el('option',{value:o[0],selected:S.psort===o[0]},t(o[1])))),
+      S.pf&&el('span',{class:'chip on',style:{cursor:'default'}},t('pFilter')+'：'+t('kind'+S.pf.kind)+' · '+kindName[S.pf.kind](S.pf.id)+' ',el('button',{type:'button',class:'more',style:{marginLeft:'4px'},onclick:()=>{S.pf=null;S.ppage=0;render()}},'✕ '+t('pClear')))),
+    pg.length?el('div',{class:'tw'},el('table',null,el('thead',null,el('tr',null,el('th',null,'#'),el('th',null,t('pPaper')),el('th',{class:'r'},t('cYear')),el('th',{class:'r'},t('cCites')),el('th',{class:'r'},'FWCI'))),el('tbody',null,pg.map((p,i)=>paperRow(p,S.ppage*per+i+1))))):el('p',{class:'empty'},t('none')),nav())}
+function viewMethods(){const m=T.meta,L={};m.layers.forEach(l=>{L[l.key]=l});const ex=(k,f)=>L[k].excluded[f]||0,zh=S.lang==='zh';
+  const d={built:m.built,papers:fi(m.papers),ids:fi(m.openalexAuthorIds),idless:fi(m.idlessMentions),joined:fi(m.authorsJoined),authors:fi(m.authors),kwAll:fi(m.kwDistinct),kwKept:fi(KW.length),kwMin:m.kwMin,ni:ORD.map(k=>m.layers[k].name+' '+m.layers[k].noInstPct+'%').join(zh?'、':', '),sic:{slots:m.sicon.slots,missing:m.sicon.missing,filled:m.sicon.filled,cov:(100*m.sicon.val_cov/m.sicon.val_n).toFixed(0),hit:(100*m.sicon.val_hit/m.sicon.val_cov).toFixed(0)}};
+  const H=zh?['年份','屆次','CDC 層論文數','OpenAlex 紀錄','Crossref 紀錄','論文集最後頁碼','6 頁缺口數（估計）']:['Year','Edition','Papers in CDC layer','OpenAlex records','Crossref records','Last page','Six-page gaps (est.)'];
+  const C=T.cov.counts,keys=ORD.map(k=>LAYERS[k].key),tot=k=>YEARS.reduce((a,y)=>a+C[k][y],0);
+  return el('div',{class:'stack'},el('section',{class:'card prose'},METH[S.lang](d,L,ex).map(x=>[el('h3',null,x[0]),el('ul',null,x[1].map(q=>el('li',null,q)))])),
+    el('section',{class:'card'},el('h3',null,zh?'各資料層逐年論文數':'Papers per layer and year'),el('div',{class:'tw',style:{marginTop:'8px'}},el('table',null,el('thead',null,el('tr',null,el('th',null,t('cYear')),ORD.map(k=>el('th',{class:'r'},LAYERS[k].name)),el('th',{class:'r'},t('total')))),
+      el('tbody',null,YEARS.map(y=>el('tr',null,el('td',{class:'num'},y),keys.map(k=>el('td',{class:'r'},C[k][y]?fi(C[k][y]):'—')),el('td',{class:'r'},fi(keys.reduce((a,k)=>a+C[k][y],0))))),
+        el('tr',null,el('td',null,t('total')),keys.map(k=>el('td',{class:'r'},fi(tot(k)))),el('td',{class:'r'},fi(m.papers))))))),
+    el('section',{class:'card'},el('h3',null,zh?'CDC 收錄數檢查':'CDC coverage check'),el('div',{class:'tw',style:{marginTop:'8px'}},el('table',null,el('thead',null,el('tr',null,H.map((x,i)=>el('th',{class:i>1?'r':null},x)))),
+      el('tbody',null,YEARS.filter(y=>T.cov.cdc[y]).map(y=>{const c=T.cov.cdc[y];return el('tr',null,el('td',{class:'num'},y),el('td',null,zh?'第 '+ED[y][0]+' 屆':ED[y][0]+'th'),el('td',{class:'r'},fi(c.papers)),el('td',{class:'r'},fi(c.openalex_records)),el('td',{class:'r'},c.crossref?fi(c.crossref):'—'),el('td',{class:'r'},fi(c.last_page)),el('td',{class:'r'},c.gap_slots))}))))))}
+
+/* ---------------------------------------------------------------- drawer */
+function tally(map,k,w){map.set(k,(map.get(k)||0)+(w||1))}
+function topOf(map,n){return [...map.entries()].sort((a,b)=>b[1]-a[1]).slice(0,n)}
+function listBlock(title,kind,arr){if(!arr.length)return null;const max=Math.max(...arr.map(x=>x[1]));return el('section',{class:'card'},el('div',{class:'cap'},title),el('ul',{class:'lb'},arr.map(([id,v,note])=>el('li',null,el('button',{type:'button',class:'lnk',onclick:()=>openDrawer(kind,id)},kindName[kind](id)),el('span',{class:'num'},note?note+' · '+fi(v):fi(v)),el('span',{class:'bar'},el('i',{style:{width:(100*v/max).toFixed(1)+'%'}}))))))}
+function openDrawer(kind,id,nopush){if(!nopush)S.stack.push({kind,id});renderDrawer();$('drawer').classList.add('open');$('scrim').classList.add('open');$('dbody').scrollTop=0;const b=$('d-close');b&&b.focus()}
+function closeDrawer(){S.stack=[];$('drawer').classList.remove('open');$('scrim').classList.remove('open')}
+function renderDrawer(){const cur=S.stack[S.stack.length-1];if(!cur)return;const {kind,id}=cur,st=stats(kind,id)||{n:0,c:0,h:0,fr:0};
+  const ps=LIST[kind][id].map(i=>P[i]).filter(p=>p.y>=S.y0&&p.y<=S.y1);
+  const au=new Map(),ins=new Map(),tp=new Map(),cs=new Map();
+  for(const p of ps){if(p.tp>=0)tally(tp,p.tp);
+    if(kind==='author'){p.au.forEach((a,k)=>{if(a===id)p.ad[k].forEach(i=>tally(ins,i));else tally(au,a)})}
+    else if(kind==='inst'){const fam=new Set([id,...INST[id].anc]);p.au.forEach((a,k)=>{if(p.ai[k].includes(id))tally(au,a)});p.D.forEach(i=>{if(!fam.has(i)&&!INST[i].anc.includes(id))tally(ins,i)});p.C.forEach(c=>{if(c!==INST[id].c)tally(cs,c)})}
+    else if(kind==='country'){p.au.forEach((a,k)=>{if(p.ac[k].includes(id)){tally(au,a);p.ad[k].forEach(i=>{if(INST[i].c===id)tally(ins,i)})}});p.C.forEach(c=>{if(c!==id)tally(cs,c)})}
+    else{new Set(p.au).forEach(a=>tally(au,a));p.D.forEach(i=>tally(ins,i));p.C.forEach(c=>tally(cs,c))}}
+  const o=kind==='inst'?INST[id]:null,subs=o?INST.map((x,i)=>x.anc.includes(id)?[i,LIST.inst[i].length]:null).filter(Boolean).sort((a,b)=>b[1]-a[1]).slice(0,8):[];
+  const head=$('dhead');head.textContent='';
+  head.append(el('div',{class:'top'},el('span',{class:'cap'},t('kind'+kind)+(o?' · '+t('t'+o.type)+(o.cc?' · '+o.cc:''):'')+(kind==='topic'?' · '+SUB[TOPIC[id][1]][0]:'')),
+      el('span',{style:{display:'flex',gap:'8px'}},S.stack.length>1&&el('button',{class:'btn sm',type:'button',onclick:()=>{S.stack.pop();renderDrawer()}},'← '+t('dBack')),el('button',{class:'btn sm',type:'button',id:'d-close',onclick:closeDrawer},t('dClose')))),
+    el('h2',{id:'d-title'},kindName[kind](id)),el('div',{class:'sub2'},t('dInRange',rangeLabel()),multi()?' · '+act().map(k=>LAYERS[k].name+' '+fi(st['v'+k]||0)).join(' · '):null,o&&o.oid?[' · ',el('a',{href:'https://openalex.org/I'+o.oid,target:'_blank',rel:'noopener',style:{color:'var(--accent)'}},t('dOA'))]:null));
+  const kp=[[t('cPapers'),fi(st.n)],[t('cFrac'),f1(st.fr)],[t('cCites'),fi(st.c)],[t('cH'),st.h]];if(kind==='topic'||kind==='kw')kp[1]=[t('cShare'),pc(st.share||0)];
+  const top=[...ps].sort((a,b)=>b.c-a.c).slice(0,5);
+  const body=$('dbody');body.textContent='';
+  body.append(el('section',{class:'card'},el('div',{class:'kp'},kp.map(k=>el('div',null,el('span',{class:'cap'},k[0]),el('b',null,k[1]))))),
+    el('section',{class:'card'},el('div',{class:'cap'},t('dYears')),yearBars(trend(kind,id))),
+    ...(kind==='author'?[listBlock(t('dAff'),'inst',((affHist(id)||{}).all||[]).slice(0,8).map(o=>[o.i,o.n,span(o)])),listBlock(t('dCo'),'author',topOf(au,8)),listBlock(t('dTopics'),'topic',topOf(tp,6))]:
+       kind==='inst'?[listBlock(t('dAuthors'),'author',topOf(au,8)),listBlock(t('dTopics'),'topic',topOf(tp,6)),listBlock(t('dCollab'),'inst',topOf(ins,8)),subs.length?listBlock(t('dSubs'),'inst',subs):null]:
+       kind==='country'?[listBlock(t('dInsts'),'inst',topOf(ins,8)),listBlock(t('dAuthors'),'author',topOf(au,8)),listBlock(t('dTopics'),'topic',topOf(tp,6)),listBlock(t('dPartners'),'country',topOf(cs,8))]:
+       [listBlock(t('dInsts'),'inst',topOf(ins,8)),listBlock(t('dAuthors'),'author',topOf(au,8)),listBlock(t('dCountries'),'country',topOf(cs,8))]).filter(Boolean),
+    el('section',{class:'card'},el('div',{class:'cap'},t('dTopPapers')),top.length?el('div',{class:'tw'},el('table',null,el('tbody',null,top.map((p,i)=>paperRow(p,i+1))))):el('p',{class:'empty'},t('none')),
+      ps.length>5&&el('p',{style:{margin:'12px 0 0'}},el('button',{class:'more',type:'button',onclick:()=>{S.pf={kind,id};S.pq='';S.ppage=0;closeDrawer();go('papers')}},t('dAll',fi(ps.length))+' →'))))}
+$('scrim').addEventListener('click',closeDrawer);addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+
+/* ---------------------------------------------------------------- global search */
+let NORMS=null;const loose=x=>norm(x).replace(/[-‐.,'’]/g,' ');
+function gsFind(raw){const toks=loose(raw).split(/\s+/).filter(Boolean);if(!toks.length||toks.join('').length<2)return null;
+  NORMS=NORMS||{author:AUTH.map(loose),inst:INST.map(o=>loose(o.name)),topic:TOPIC.map(x=>loose(x[0])),kw:KW.map(loose)};
+  const hit=n=>toks.every(q=>n.includes(q)),pick=(kind,k)=>{const N=NORMS[kind],L=LIST[kind],out=[];for(let i=0;i<N.length;i++)if(L[i].length&&hit(N[i]))out.push([i,L[i].length]);return out.sort((a,b)=>b[1]-a[1]).slice(0,k)};
+  const cs=[];CC.forEach((c,i)=>{if(LIST.country[i].length&&(hit(loose(ccName(i)))||c.toLowerCase()===toks.join('')))cs.push([i,LIST.country[i].length])});
+  return[['author',pick('author',8)],['inst',pick('inst',6)],['topic',pick('topic',4)],['kw',pick('kw',4)],['country',cs.sort((a,b)=>b[1]-a[1]).slice(0,3)]]}
+function gsClose(){$('gs-res').classList.remove('open')}
+function gsRender(){const box=$('gs-res'),raw=$('gs').value,res=gsFind(raw);box.textContent='';if(!res){gsClose();return}
+  let any=false;for(const[kind,rows]of res){if(!rows.length)continue;any=true;box.append(el('div',{class:'cap'},t('kind'+kind)));
+    rows.forEach(([id,n])=>{let sub=null;if(kind==='author'){const h=affHist(id);sub=h&&INST[h.cur.i].name}else if(kind==='inst')sub=INST[id].cc;
+      box.append(el('button',{type:'button',onclick:()=>{gsClose();openDrawer(kind,id)}},el('span',{class:'nm'},kindName[kind](id),sub&&el('span',{class:'sub2'},' · '+sub)),el('span',{class:'num sub2'},fi(n)+' '+t('gsUnit'))))})}
+  if(!any)box.append(el('p',{class:'sub2',style:{margin:'8px 6px'}},t('gsNone')));
+  box.append(el('div',{class:'cap'},t('tPapers')),el('button',{type:'button',onclick:()=>{S.pq=raw.trim();S.pf=null;S.ppage=0;gsClose();go('papers')}},el('span',{class:'nm'},t('gsPapers',raw.trim())),el('span',{class:'sub2'},'→')));
+  box.classList.add('open')}
+let gsT;$('gs').addEventListener('input',()=>{clearTimeout(gsT);gsT=setTimeout(()=>{if(P)gsRender()},140)});
+$('gs').addEventListener('focus',()=>{if(P&&$('gs').value.trim().length>1)gsRender()});
+$('gs').addEventListener('keydown',e=>{if(e.key==='Escape'){gsClose();$('gs').blur()}else if(e.key==='Enter'){e.preventDefault();clearTimeout(gsT);if(P)gsRender();const b=$('gs-res').querySelector('button');if(b)b.click()}else if(e.key==='ArrowDown'){const b=$('gs-res').querySelector('button');if(b){e.preventDefault();b.focus()}}});
+document.addEventListener('pointerdown',e=>{if(!$('gs-box').contains(e.target))gsClose()});
+
+/* ---------------------------------------------------------------- shell */
+const TABS=[['overview','tOverview',viewOverview],['topics','tTopics',viewTopics],['institutions','tInst',viewInst],['countries','tCountry',viewCountry],['authors','tAuthor',viewAuthor],['papers','tPapers',viewPapers],['methods','tMethods',viewMethods]];
+function go(tab){S.tab=tab;if(location.hash!=='#'+tab)location.hash=tab;render();scrollTo({top:Math.min(scrollY,$('main').offsetTop-50)})}
+function render(){hideTip();charts=[];if(!P)return;NSEL=inRange();
+  document.documentElement.lang=S.lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)});document.title=t('title');
+  $('gs').placeholder=t('gsPh');$('gs').setAttribute('aria-label',t('gsPh'));gsClose();
+  $('lang-zh').setAttribute('aria-pressed',String(S.lang==='zh'));$('lang-en').setAttribute('aria-pressed',String(S.lang==='en'));
+  renderStrip();
+  const tb=$('tabs');tb.textContent='';TABS.forEach(x=>tb.append(el('button',{type:'button',role:'tab',id:'tab-'+x[0],'aria-selected':String(S.tab===x[0]),onclick:()=>go(x[0])},t(x[1]))));
+  const fn=(TABS.find(x=>x[0]===S.tab)||TABS[0])[2],main=$('main');main.textContent='';main.append(fn());
+  const ft=$('foot'),lk=(h,x)=>el('a',{href:h,target:'_blank',rel:'noopener'},x);ft.textContent='';
+  ft.append(el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fNote')));
+  if(S.stack.length)renderDrawer()}
+function setLang(l){S.lang=l;store.set('cdc-lang',l);if(P)render();else document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)})}
+$('lang-zh').addEventListener('click',()=>setLang('zh'));$('lang-en').addEventListener('click',()=>setLang('en'));
+$('y-from').addEventListener('change',e=>setRange(+e.target.value,Math.max(+e.target.value,S.y1)));
+$('y-to').addEventListener('change',e=>setRange(Math.min(S.y0,+e.target.value),+e.target.value));
+$('y-all').addEventListener('click',()=>{dragA=-1;setRange(VY[0],vLast())});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(x=>x[0]===h)&&h!==S.tab){S.tab=h;render()}});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>charts.forEach(f=>f()),150)});
+const saved=store.get('cdc-lang');if(saved==='en'||saved==='zh')S.lang=saved;
+const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))S.tab=h0;
+document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)});
+Promise.all(['data/tables.json','data/papers.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))
+  .then(([a,b])=>{prep(a,b);const sv0=(store.get('cdc-layers')||'').split(',').map(k=>LAYERS.findIndex(l=>l.key===k)).filter(k=>k>=0);S.layers=new Set(sv0.length?sv0:LAYERS.map((l,k)=>k));activate(true);render()})
+  .catch(e=>{$('load').textContent=t('loadErr');console.error(e)});
+})();
+</script>
+</body>
+</html>
