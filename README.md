@@ -1,0 +1,115 @@
+# Control theory: flagship conferences and journals in numbers
+
+**控制理論旗艦會議與期刊統計** · Live site: <https://chhsieh0225.github.io/control-venue-stats/>
+
+An interactive site with rankings and yearly trends for topics, institutions, countries, authors and papers
+across three control conferences and four control journals, 2015–2026. The interface is in Traditional
+Chinese with an English toggle.
+
+Author: Chung-Han Hsieh (National Tsing Hua University)
+
+> Unofficial. Not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers.
+> Rankings reflect paper counts, not research quality, and author and institution matching has errors.
+> Found one? Please [open an issue](https://github.com/chhsieh0225/control-venue-stats/issues).
+
+## What is covered
+
+| Layer | Venue | Years | Papers |
+|---|---|---|---|
+| CDC | IEEE Conference on Decision and Control (proceedings) | 2015–2025 | 11,632 |
+| ACC | American Control Conference (proceedings) | 2015–2025 | 9,584 |
+| IFAC WC | IFAC World Congress (IFAC-PapersOnLine) | 2017, 2020, 2023 | 7,298 |
+| L-CSS | IEEE Control Systems Letters | 2017–2026 | 3,781 |
+| Automatica | Automatica | 2015–2026 | 6,201 |
+| TAC | IEEE Transactions on Automatic Control | 2015–2026 | 7,233 |
+| SICON | SIAM Journal on Control and Optimization | 2015–2026 | 1,881 |
+| | **Total** | | **47,610** |
+
+40,581 authors after merging split identities. The seven layers are counted separately and can be
+switched on one at a time or together.
+
+All data comes from [OpenAlex](https://openalex.org), retrieved on 15–16 December 2026 (UTC). The site holds
+bibliographic metadata only: titles, author names, affiliations, years, DOIs, citation counts and
+OpenAlex's topic and keyword labels. It contains no abstracts and no full text.
+
+## What the site does
+
+- Pick layers and a year range; every ranking, chart and table follows the selection.
+- Rankings for universities and other institutions, countries, authors, OpenAlex topics and keywords, with
+  full and fractional counts, citations, h-index and a per-year trend.
+- A detail panel for any institution, author, topic, keyword or country.
+- A title-term tool that charts how often a word or phrase appears in paper titles.
+- Search for an author, institution, topic or country from any page.
+
+## Method in brief
+
+- **Year.** Conferences use the conference year. Automatica, TAC and SICON use the volume year, the year a
+  paper is cited with, so early-access papers not yet assigned to an issue are left out. L-CSS uses the year
+  in the DOI (acceptance), which puts papers with a conference option in that conference's year.
+- **What counts as a paper.** Author-less front matter, plenary abstracts, errata, editorials, book reviews,
+  and comments on and replies about other papers are removed.
+- **Full counting.** A paper counts 1 for an institution or country if at least one author is affiliated with it.
+- **Fractional counting.** An author gets 1/n of an n-author paper. An institution or country gets the share of
+  the paper's authors affiliated with it.
+- **Institution roll-up.** Following the OpenAlex (ROR) hierarchy, a sub-unit's papers also count toward parent
+  research organisations and toward its single closest academic parent. A joint lab with several parent
+  universities is not rolled into any of them.
+- **Author identity.** OpenAlex author IDs, with same-name IDs merged when they share a coauthor or an
+  institution. This rejoined 1,222 authors who had been split across IDs.
+- **SICON affiliations.** Before 2023 about half of SICON's author slots carry no affiliation in the source
+  metadata (1,578 of 4,766). For those slots only, the site uses the institution the same author
+  lists on their nearest other paper within two years, which filled 891. Tested on slots whose affiliation is
+  known, the rule produces a value for 62% and agrees with the real one in 91.5% of those.
+
+The site's "Data & methods" tab gives the full description and per-layer counts.
+
+## Known limitations
+
+- **L-CSS is the whole journal.** It mixes papers with the CDC option, the ACC option and journal-only
+  submissions; the metadata does not tell them apart. A paper presented at CDC but published in L-CSS appears
+  only in the L-CSS layer.
+- **2026 is partial.** The CDC 2026, ACC 2026 and IFAC 2026 proceedings were not yet in OpenAlex at retrieval.
+- **Conference and journal versions** of the same work are two papers.
+- **Topics and keywords** are assigned automatically by OpenAlex; they are not the keywords authors chose.
+- **Affiliation errors in the source.** In a few records a coauthor's affiliation is attached to the wrong author.
+- **Coverage checks are partial.** Crossref counts were compared for three CDC editions (within 1–8 records),
+  ACC 2023 (identical) and TAC as a whole (OpenAlex 3.5% lower, cause not resolved). The other layers were
+  not cross-checked.
+
+## Rebuilding the data
+
+```bash
+bash scripts/run_pipeline.sh          # downloads to ./data, writes docs/data/*.json
+python3 scripts/check_reference.py data/out/all.json 2020 2022 0   # independent recomputation
+```
+
+Python 3.9+ and curl, no other dependencies. OpenAlex changes over time (citations, author IDs, newly indexed
+papers), so a rebuild will not reproduce today's numbers exactly.
+
+| File | Purpose |
+|---|---|
+| `scripts/fetch_layer.py` | download all OpenAlex works matching one filter |
+| `scripts/fetch_inst.py` | look up names of parent institutions |
+| `scripts/build_data.py` | filter, assign years, merge author identities, roll up institutions, write one JSON |
+| `scripts/export_site.py` | split that JSON into the two files the page loads |
+| `scripts/check_reference.py` | recompute headline rankings independently of the page |
+| `docs/` | the site, served by GitHub Pages |
+
+## Licence
+
+- Code (the page and the scripts): MIT, see [LICENSE](LICENSE).
+- Data in `docs/data`: derived from OpenAlex, which is released under CC0; see [LICENSE-DATA.md](LICENSE-DATA.md).
+
+If you use the site, please credit OpenAlex: Priem, J., Piwowar, H., & Orr, R. (2022). *OpenAlex: A fully-open
+index of scholarly works, authors, venues, institutions, and concepts.* arXiv:2205.01833.
+
+## 中文說明
+
+這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與四本控制期刊（L-CSS、Automatica、TAC、SICON）
+2015–2026 年的論文，提供主題、機構、國家、作者與論文的排名和逐年趨勢，共 47,610 篇。七個資料層分開計數，
+可單獨或合併檢視。
+
+- 資料全部來自 OpenAlex（CC0），只含書目資料，不含摘要與全文。
+- 非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。
+- 排名只反映論文數量，不代表研究品質。作者與機構的辨識有誤差，發現錯誤請[開 issue](https://github.com/chhsieh0225/control-venue-stats/issues)。
+- 計數方式、機構歸併、作者辨識與各項限制，見網站的「資料與方法」分頁。

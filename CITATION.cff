@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this site or its data, please cite it as below, and credit OpenAlex."
+title: "Control theory: flagship conferences and journals in numbers"
+type: software
+authors:
+  - family-names: Hsieh
+    given-names: Chung-Han
+    affiliation: National Tsing Hua University
+date-released: 2026-12-15
+url: "https://chhsieh0225.github.io/control-venue-stats/"
+repository-code: "https://github.com/chhsieh0225/control-venue-stats"
+license: MIT
