@@ -3,7 +3,7 @@
 
 usage: check_reference.py ALL_JSON FIRST_YEAR LAST_YEAR LAYERS
   ALL_JSON  the file written by build_data.py
-  LAYERS    comma-separated layer indices in build order: 0 CDC, 1 L-CSS, 2 ACC, 3 IFAC WC, 4 Automatica, 5 TAC, 6 SICON
+  LAYERS    comma-separated layer indices in build order: 0 CDC, 1 L-CSS, 2 ACC, 3 IFAC WC, 4 Automatica, 5 TAC, 6 SICON, 7 SCL, 8 TCNS
 example: check_reference.py data/out/all.json 2020 2022 0
 """
 import json, sys, collections

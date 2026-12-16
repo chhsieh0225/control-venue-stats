@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the compact dataset for the site from raw OpenAlex pages (seven layers).
+"""Build the compact dataset for the site from raw OpenAlex pages (nine layers).
 
 usage: build_data.py DATA_DIR ANCESTORS_JSON OUT_JSON
-DATA_DIR holds raw/ (CDC), raw_lcss/, raw_acc/, raw_ifac/, raw_auto/, raw_tac/, raw_sicon/
+DATA_DIR holds raw/ (CDC), raw_lcss/, raw_acc/, raw_ifac/, raw_auto/, raw_tac/, raw_sicon/, raw_scl/, raw_tcns/
 """
 import json, glob, sys, re, collections, unicodedata, html, datetime, os
 
@@ -131,6 +131,36 @@ def classify_sicon(w, t):
     return (1962 + v if v and 53 <= v <= 65 else w["publication_year"]), None   # vol. 53 = 2015
 
 
+def classify_scl(w, t):
+    if not w["authorships"]:
+        return None, "frontmatter"
+    if not doi_of(w).startswith("10.1016/j.sysconle."):
+        return None, "other_venue"
+    if is_note(w, t):
+        return None, "editorial"
+    v = vol_of(w)
+    return (2015 + (v - 75) // 12 if v and v >= 75 else w["publication_year"]), None   # monthly volumes, vol. 75 = Jan 2015
+
+
+TCNS_RE = re.compile(r"10\.1109/tcns\.(\d{4})\.\d+$")
+
+
+def classify_tcns(w, t):
+    m = TCNS_RE.match(doi_of(w))
+    if not m:
+        return None, "other_venue"
+    if not w["authorships"]:
+        return None, "frontmatter"
+    if is_note(w, t):
+        return None, "editorial"
+    v = vol_of(w)
+    if v and v >= 2:
+        return 2013 + v, None           # vol. 2 = 2015
+    if v is None and int(m.group(1)) >= 2025:
+        return None, "early_access"     # online but not yet assigned to an issue
+    return int(m.group(1)), None
+
+
 def classify_acc(w, t):
     src = (w.get("primary_location") or {}).get("raw_source_name") or ""
     m = ACC_RE.match(doi_of(w))
@@ -158,7 +188,8 @@ def classify_ifac(w, t):
 LAYERS = [("cdc", "CDC", "raw", classify_cdc), ("lcss", "L-CSS", "raw_lcss", classify_lcss),
           ("acc", "ACC", "raw_acc", classify_acc), ("ifac", "IFAC WC", "raw_ifac", classify_ifac),
           ("auto", "Automatica", "raw_auto", classify_auto), ("tac", "TAC", "raw_tac", classify_tac),
-          ("sicon", "SICON", "raw_sicon", classify_sicon)]
+          ("sicon", "SICON", "raw_sicon", classify_sicon), ("scl", "SCL", "raw_scl", classify_scl),
+          ("tcns", "TCNS", "raw_tcns", classify_tcns)]
 SICON = 6
 
 papers = []

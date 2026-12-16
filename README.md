@@ -3,7 +3,7 @@
 **控制理論旗艦會議與期刊統計** · Live site: <https://chhsieh0225.github.io/control-venue-stats/>
 
 An interactive site with rankings and yearly trends for topics, institutions, countries, authors and papers
-across three control conferences and four control journals, 2015–2026. The interface is in Traditional
+across three control conferences and six control journals, 2015–2026. The interface is in Traditional
 Chinese with an English toggle.
 
 Author: Chung-Han Hsieh (National Tsing Hua University)
@@ -22,10 +22,12 @@ Author: Chung-Han Hsieh (National Tsing Hua University)
 | L-CSS | IEEE Control Systems Letters | 2017–2026 | 3,781 |
 | Automatica | Automatica | 2015–2026 | 6,201 |
 | TAC | IEEE Transactions on Automatic Control | 2015–2026 | 7,233 |
+| TCNS | IEEE Transactions on Control of Network Systems | 2015–2026 | 1,729 |
 | SICON | SIAM Journal on Control and Optimization | 2015–2026 | 1,881 |
-| | **Total** | | **47,610** |
+| SCL | Systems & Control Letters | 2015–2026 | 1,960 |
+| | **Total** | | **51,299** |
 
-40,581 authors after merging split identities. The seven layers are counted separately and can be
+42,524 authors after merging split identities. The nine layers are counted separately and can be
 switched on one at a time or together.
 
 All data comes from [OpenAlex](https://openalex.org), retrieved on 15–16 December 2026 (UTC). The site holds
@@ -43,7 +45,7 @@ OpenAlex's topic and keyword labels. It contains no abstracts and no full text.
 
 ## Method in brief
 
-- **Year.** Conferences use the conference year. Automatica, TAC and SICON use the volume year, the year a
+- **Year.** Conferences use the conference year. Automatica, TAC, TCNS, SICON and SCL use the volume year, the year a
   paper is cited with, so early-access papers not yet assigned to an issue are left out. L-CSS uses the year
   in the DOI (acceptance), which puts papers with a conference option in that conference's year.
 - **What counts as a paper.** Author-less front matter, plenary abstracts, errata, editorials, book reviews,
@@ -55,11 +57,11 @@ OpenAlex's topic and keyword labels. It contains no abstracts and no full text.
   research organisations and toward its single closest academic parent. A joint lab with several parent
   universities is not rolled into any of them.
 - **Author identity.** OpenAlex author IDs, with same-name IDs merged when they share a coauthor or an
-  institution. This rejoined 1,222 authors who had been split across IDs.
+  institution. This rejoined 1,382 authors who had been split across IDs.
 - **SICON affiliations.** Before 2023 about half of SICON's author slots carry no affiliation in the source
   metadata (1,578 of 4,766). For those slots only, the site uses the institution the same author
-  lists on their nearest other paper within two years, which filled 891. Tested on slots whose affiliation is
-  known, the rule produces a value for 62% and agrees with the real one in 91.5% of those.
+  lists on their nearest other paper within two years, which filled 938. Tested on slots whose affiliation is
+  known, the rule produces a value for 63% and agrees with the real one in 91.6% of those.
 
 The site's "Data & methods" tab gives the full description and per-layer counts.
 
@@ -106,16 +108,35 @@ git subtree push --prefix docs origin gh-pages
 - Code (the page and the scripts): MIT, see [LICENSE](LICENSE).
 - Data in `docs/data`: derived from OpenAlex, which is released under CC0; see [LICENSE-DATA.md](LICENSE-DATA.md).
 
-If you use the site, please credit OpenAlex: Priem, J., Piwowar, H., & Orr, R. (2022). *OpenAlex: A fully-open
-index of scholarly works, authors, venues, institutions, and concepts.* arXiv:2205.01833.
+## How to cite
+
+If you use numbers, rankings or charts from this site, please cite the site and give the data retrieval date
+shown on its "Data & methods" tab, since the numbers change with every rebuild:
+
+> C.-H. Hsieh, "Control theory: flagship conferences and journals in numbers," 2026.
+> https://chhsieh0225.github.io/control-venue-stats/
+
+```bibtex
+@misc{hsieh2026controlvenues,
+  author       = {Hsieh, Chung-Han},
+  title        = {Control theory: flagship conferences and journals in numbers},
+  year         = {2026},
+  howpublished = {\url{https://chhsieh0225.github.io/control-venue-stats/}},
+  note         = {Data from OpenAlex; give the retrieval date shown on the site}
+}
+```
+
+The bibliographic data come from OpenAlex; please cite it as well: Priem, J., Piwowar, H., & Orr, R. (2022).
+*OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts.* arXiv:2205.01833.
 
 ## 中文說明
 
-這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與四本控制期刊（L-CSS、Automatica、TAC、SICON）
-2015–2026 年的論文，提供主題、機構、國家、作者與論文的排名和逐年趨勢，共 47,610 篇。七個資料層分開計數，
+這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與六本控制期刊（L-CSS、Automatica、TAC、TCNS、SICON、SCL）
+2015–2026 年的論文，提供主題、機構、國家、作者與論文的排名和逐年趨勢，共 51,299 篇。九個資料層分開計數，
 可單獨或合併檢視。
 
 - 資料全部來自 OpenAlex（CC0），只含書目資料，不含摘要與全文。
 - 非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。
 - 排名只反映論文數量，不代表研究品質。作者與機構的辨識有誤差，發現錯誤請[開 issue](https://github.com/chhsieh0225/control-venue-stats/issues)。
 - 計數方式、機構歸併、作者辨識與各項限制，見網站的「資料與方法」分頁。
+- 使用本站的數字或圖表時，請引用本站（格式見上方 How to cite）並註明資料擷取日，同時引用 OpenAlex。
