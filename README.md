@@ -140,6 +140,11 @@ shown on its "Data & methods" tab, since the numbers change with every rebuild:
 The bibliographic data come from OpenAlex; please cite it as well: Priem, J., Piwowar, H., & Orr, R. (2022).
 *OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts.* arXiv:2205.01833.
 
+## Acknowledgment
+
+The data pipeline and the web page were written with Claude (Anthropic, Claude Fable 5.2) under the author's
+direction. The author is responsible for the content and for any errors.
+
 ## 中文說明
 
 這個網站統計三個控制會議（CDC、ACC、IFAC World Congress）與六本控制期刊（TAC、Automatica、SICON、TCNS、SCL、L-CSS）
@@ -151,3 +156,4 @@ The bibliographic data come from OpenAlex; please cite it as well: Priem, J., Pi
 - 排名只反映論文數量，不代表研究品質。作者與機構的辨識有誤差，發現錯誤請[開 issue](https://github.com/chhsieh0225/control-venue-stats/issues)。
 - 計數方式、機構歸併、作者辨識與各項限制，見網站的「資料與方法」分頁。
 - 使用本站的數字或圖表時，請引用本站（格式見上方 How to cite）並註明資料擷取日，同時引用 OpenAlex。
+- 致謝：資料處理程式與網頁由作者指示 Claude（Anthropic，Claude Fable 5.2）撰寫，內容與錯誤由作者負責。
