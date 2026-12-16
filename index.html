@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>控制理論旗艦會議與期刊統計</title>
 <meta name="author" content="Chung-Han Hsieh (National Tsing Hua University)">
-<meta name="claude:search" content="An interactive bibliometric explorer of flagship control-theory conferences and journals, 2015 to 2026, in seven layers that can be switched on separately or together: the CDC, ACC and IFAC World Congress proceedings and the journals IEEE Control Systems Letters, Automatica, IEEE Transactions on Automatic Control and SIAM Journal on Control and Optimization. Search for an author, institution, topic or country, pick a year range, and browse rankings, yearly trends, detail panels and most-cited papers. In Traditional Chinese with an English toggle.">
+<meta name="claude:search" content="An interactive bibliometric explorer of flagship control-theory conferences and journals, 2015 to 2026, in nine layers that can be switched on separately or together: the CDC, ACC and IFAC World Congress proceedings and the journals IEEE Control Systems Letters, Automatica, IEEE Transactions on Automatic Control, IEEE Transactions on Control of Network Systems, SIAM Journal on Control and Optimization and Systems &amp; Control Letters. Search for an author, institution, topic or country, pick a year range, and browse rankings, yearly trends, detail panels and most-cited papers. In Traditional Chinese with an English toggle.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -41,9 +41,9 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <header class="wrap mast">
   <div>
-    <div class="cap" data-i="eyebrow">三個會議 · 四本期刊 · 2015–2026</div>
+    <div class="cap" data-i="eyebrow">三個會議 · 六本期刊 · 2015–2026</div>
     <h1 data-i="title">控制理論旗艦會議與期刊統計</h1>
-    <p data-i="lede">CDC、ACC、IFAC World Congress 與 L-CSS、Automatica、TAC、SICON。</p>
+    <p data-i="lede">CDC、ACC、IFAC World Congress 與 L-CSS、Automatica、TAC、TCNS、SICON、SCL。</p>
   </div>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" id="lang-zh" aria-pressed="true">中文</button><button type="button" id="lang-en" aria-pressed="false">EN</button>
@@ -187,9 +187,9 @@ svg text{font-family:var(--fm);font-size:11px;fill:var(--ink2)}svg text.dl{font-
 /* ---------------------------------------------------------------- text */
 const ED={2015:['54','大阪','Osaka'],2016:['55','拉斯維加斯','Las Vegas'],2017:['56','墨爾本','Melbourne'],2018:['57','邁阿密海灘','Miami Beach'],2019:['58','尼斯','Nice'],2020:['59','濟州（線上）','Jeju (virtual)'],2021:['60','奧斯汀','Austin'],2022:['61','坎昆','Cancún'],2023:['62','新加坡','Singapore'],2024:['63','米蘭','Milan'],2025:['64','里約熱內盧','Rio de Janeiro']};
 const TX={
-eyebrow:['三個會議 · 四本期刊 · 2015–2026','Three conferences · four journals · 2015–2026'],
+eyebrow:['三個會議 · 六本期刊 · 2015–2026','Three conferences · six journals · 2015–2026'],
 title:['控制理論旗艦會議與期刊統計','Control theory: flagship conferences and journals in numbers'],
-lede:['CDC、ACC、IFAC World Congress 三個會議與 L-CSS、Automatica、TAC、SICON 四本期刊的主題、機構、國家、作者與論文排名和逐年趨勢。七個資料層可單獨或合併開啟。資料來自 OpenAlex。','Rankings and yearly trends for topics, institutions, countries, authors and papers across three conferences (CDC, ACC, IFAC World Congress) and four journals (L-CSS, Automatica, TAC, SICON). The seven layers can be switched on separately or together. Data from OpenAlex.'],
+lede:['CDC、ACC、IFAC World Congress 三個會議與 L-CSS、Automatica、TAC、TCNS、SICON、SCL 六本期刊的主題、機構、國家、作者與論文排名和逐年趨勢。九個資料層可單獨或合併開啟。資料來自 OpenAlex。','Rankings and yearly trends for topics, institutions, countries, authors and papers across three conferences (CDC, ACC, IFAC World Congress) and six journals (L-CSS, Automatica, TAC, TCNS, SICON, SCL). The nine layers can be switched on separately or together. Data from OpenAlex.'],
 stripCap:['每年論文數 · 點選年份以篩選全站','Papers per year · pick years to filter the whole site'],
 layers:['資料層','Layers'],layerNote:['各層分開計數，可合併檢視。L-CSS 含未在 CDC 報告的論文；期刊年份為卷期年份。','Layers are counted separately and can be combined. L-CSS includes papers not presented at CDC; journal years are volume years.'],cSrc:['來源','Venue'],
 range:['年份範圍','Year range'],allYears:['全部年份','All years'],
@@ -229,20 +229,22 @@ pFilter:['篩選','Filter'],pClear:['清除','Clear'],pPaper:['論文','Paper'],
 dBack:['返回','Back'],dClose:['關閉','Close'],dInRange:['{0} 範圍內','Within {0}'],dYears:['每年論文數','Papers per year'],dTopPapers:['被引用最多的論文','Most cited papers'],dAll:['列出全部 {0} 篇論文','List all {0} papers'],
 dAuthors:['主要作者','Authors with most papers'],dCo:['合作者','Coauthors'],dTopics:['主要主題','Main topics'],dInsts:['主要機構','Institutions with most papers'],dAff:['論文上所列單位（近期的在前）','Affiliations on the papers, recent first'],dCollab:['合作機構','Collaborating institutions'],dCountries:['國家／地區','Countries / regions'],dPartners:['合作國家／地區','Partner countries'],dSubs:['併入的下屬單位','Sub-units rolled up'],dOA:['在 OpenAlex 開啟','Open in OpenAlex'],
 kindinst:['機構','Institution'],kindcountry:['國家／地區','Country / region'],kindauthor:['作者','Author'],kindtopic:['主題','Topic'],kindkw:['關鍵詞','Keyword'],
-unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],
+unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],fCite:['引用本站','Cite as'],
 };
 const METH={zh:(d,L,ex)=>[
 ['資料來源',[
-`OpenAlex（${d.built} 擷取），共 ${d.papers} 篇，分成七個資料層：三個會議（CDC、ACC、IFAC World Congress）與四本期刊（L-CSS、Automatica、TAC、SICON）。各層可在頁首單獨或合併開啟，預設全部開啟。`,
+`OpenAlex（${d.built} 擷取），共 ${d.papers} 篇，分成九個資料層：三個會議（CDC、ACC、IFAC World Congress）與六本期刊（L-CSS、Automatica、TAC、TCNS、SICON、SCL）。各層可在頁首單獨或合併開啟，預設全部開啟。`,
 `CDC：DOI 前綴為 10.1109/CDC 的紀錄 ${fi(L.cdc.raw)} 筆，扣除論文集卷冊紀錄 ${ex('cdc','volume')} 筆、沒有作者的前言與議程等 ${ex('cdc','frontmatter')} 筆、大會演講摘要與索引 ${ex('cdc','plenary')} 筆後，得到 ${fi(L.cdc.papers)} 篇（2015–2025）。`,
 `ACC：American Control Conference 論文集的紀錄 ${fi(L.acc.raw-ex('acc','other_venue'))} 筆，扣除沒有作者的前言等 ${ex('acc','frontmatter')} 筆、一頁的演講與海報摘要等 ${ex('acc','abstract')} 筆後，得到 ${fi(L.acc.papers)} 篇（2015–2025）。2026 年論文集尚未被 OpenAlex 收錄。`,
 `IFAC World Congress：IFAC-PapersOnLine 第 50 卷第 1 期（2017，土魯斯）、第 53 卷第 2 期（2020，柏林）、第 56 卷第 2 期（2023，橫濱），扣除目錄後共 ${fi(L.ifac.papers)} 篇。2026 年大會的論文集尚未被收錄。`,
 `L-CSS：IEEE Control Systems Letters，${fi(L.lcss.papers)} 篇（2017–2026）。年份取自 DOI，也就是接受與上線的年份，這樣走會議選項的論文會落在該會議的年份。裡面包含走 CDC 選項、走 ACC 選項與純期刊投稿的論文，資料中沒有欄位可以區分。`,
 `Automatica：${fi(L.auto.papers)} 篇（第 51–194 卷，2015–2026）。已上線的 2027 年卷期 ${ex('auto','out_of_range')} 篇不計。`,
 `TAC：IEEE Transactions on Automatic Control，${fi(L.tac.papers)} 篇（第 60–71 卷，2015–2026）。已上線但尚未編入卷期的 early access ${ex('tac','early_access')} 篇不計。`,
+`TCNS：IEEE Transactions on Control of Network Systems，${fi(L.tcns.papers)} 篇（第 2–13 卷，2015–2026）。已上線但尚未編入卷期的 early access ${ex('tcns','early_access')} 篇不計。`,
 `SICON：SIAM Journal on Control and Optimization，${fi(L.sicon.papers)} 篇（第 53–64 卷，2015–2026）。`,
-`期刊層的共同規則：Automatica、TAC、SICON 的年份是卷期年份（論文被引用時標示的年份），不是線上首刊年份；沒有作者的目錄與編輯資訊、勘誤、編輯室文字、書評、對他人論文的評論與回覆都不算論文（L-CSS ${ex('lcss','editorial')+ex('lcss','frontmatter')} 筆、Automatica ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} 筆、TAC ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} 筆、SICON ${ex('sicon','editorial')+ex('sicon','other_venue')} 筆，含 OpenAlex 誤掛在該期刊下的其他來源紀錄）。`,
-'交叉檢查：Crossref 登錄的筆數與 OpenAlex 相比，CDC 抽查 2018、2020、2025 三屆差 1–8 筆（見下表），ACC 2023 兩邊同為 681 筆。TAC 以首次出版日在 2015–2026 的全部紀錄比較，Crossref 8,236 筆、OpenAlex 7,947 筆，少 3.5%；差額是目錄廣告之類的項目還是論文，尚未釐清。IFAC、L-CSS、Automatica、SICON 沒有做這項檢查。',
+`SCL：Systems & Control Letters，${fi(L.scl.papers)} 篇（第 75–218 卷，2015–2026）。已上線的 2027 年卷期 ${ex('scl','out_of_range')} 篇不計。`,
+`期刊層的共同規則：Automatica、TAC、TCNS、SICON、SCL 的年份是卷期年份（論文被引用時標示的年份），不是線上首刊年份；沒有作者的目錄與編輯資訊、勘誤、編輯室文字、書評、對他人論文的評論與回覆都不算論文（L-CSS ${ex('lcss','editorial')+ex('lcss','frontmatter')} 筆、Automatica ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} 筆、TAC ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} 筆、TCNS ${ex('tcns','editorial')+ex('tcns','frontmatter')+ex('tcns','other_venue')} 筆、SICON ${ex('sicon','editorial')+ex('sicon','other_venue')} 筆、SCL ${ex('scl','editorial')+ex('scl','frontmatter')+ex('scl','other_venue')} 筆，含 OpenAlex 誤掛在該期刊下的其他來源紀錄）。`,
+'交叉檢查：Crossref 登錄的筆數與 OpenAlex 相比，CDC 抽查 2018、2020、2025 三屆差 1–8 筆（見下表），ACC 2023 兩邊同為 681 筆。TAC 以首次出版日在 2015–2026 的全部紀錄比較，Crossref 8,236 筆、OpenAlex 7,947 筆，少 3.5%；差額是目錄廣告之類的項目還是論文，尚未釐清。IFAC、L-CSS、Automatica、TCNS、SICON、SCL 沒有做這項檢查。',
 '引用數為 OpenAlex 在擷取日的被引用次數；FWCI 是 OpenAlex 的領域加權引用影響力。']],
 ['範圍限制',[
 '各層互不重疊。在 CDC 報告但刊登於 L-CSS 的論文只出現在 L-CSS 層，不在 CDC 層。CDC 論文集頁碼中 6 頁一組的缺口自 2017 年起明顯增加，可當作這類論文數量的粗估（下方 CDC 檢查表最右欄）；這個推論尚未用 IEEE Xplore 的官方資料驗證。',
@@ -263,24 +265,29 @@ const METH={zh:(d,L,ex)=>[
 '同時隸屬多所大學的聯合實驗室不併入任何一所；這類實驗室的作者通常也直接列出自己的大學。',
 '帶有「含下屬單位」標記的機構，一半以上的論文來自歸併。']],
 ['作者辨識',[
-`以 OpenAlex 作者 ID 為基礎（各層合計 ${d.ids} 個 ID，另有 ${d.idless} 個沒有 ID 的署名）。同名且有共同合作者或共同機構的 ID 會合併，共把 ${d.joined} 位被拆成多個 ID 的作者併回，最後得到 ${d.authors} 位作者。合併在七層合起來的資料上進行，同一人在各層是同一筆。`,
+`以 OpenAlex 作者 ID 為基礎（各層合計 ${d.ids} 個 ID，另有 ${d.idless} 個沒有 ID 的署名）。同名且有共同合作者或共同機構的 ID 會合併，共把 ${d.joined} 位被拆成多個 ID 的作者併回，最後得到 ${d.authors} 位作者。合併在九層合起來的資料上進行，同一人在各層是同一筆。`,
 '同名且同機構的不同作者可能被誤併，罕見的姓名拼法可能仍被拆開。']],
 ['主題與關鍵詞',[
 '主題與關鍵詞都是 OpenAlex 依標題與摘要自動標註，不是作者在投稿系統選的關鍵詞。每篇論文只計入一個主要主題。',
 `關鍵詞共 ${d.kwAll} 個，本站只保留出現 ${d.kwMin} 次以上的 ${d.kwKept} 個。`,
 '標題詞趨勢直接比對論文英文標題，不經過任何分類模型。']],
+['引用本站',[
+`使用本站的數字、排名或圖表時，請引用本站並註明資料擷取日（${d.built}），因為每次重建後數字會變動：C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. https://chhsieh0225.github.io/control-venue-stats/`,
+'書目資料來自 OpenAlex，請一併引用：J. Priem, H. Piwowar, R. Orr, “OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts,” arXiv:2205.01833, 2022.']],
 ],en:(d,L,ex)=>[
 ['Source',[
-`OpenAlex, retrieved ${d.built}: ${d.papers} papers in seven layers, three conferences (CDC, ACC, IFAC World Congress) and four journals (L-CSS, Automatica, TAC, SICON). Layers are switched on separately or together at the top of the page; all are on by default.`,
+`OpenAlex, retrieved ${d.built}: ${d.papers} papers in nine layers, three conferences (CDC, ACC, IFAC World Congress) and six journals (L-CSS, Automatica, TAC, TCNS, SICON, SCL). Layers are switched on separately or together at the top of the page; all are on by default.`,
 `CDC: ${fi(L.cdc.raw)} records whose DOI starts with 10.1109/CDC; removing ${ex('cdc','volume')} proceedings-volume records, ${ex('cdc','frontmatter')} author-less front-matter items and ${ex('cdc','plenary')} plenary abstracts and indexes leaves ${fi(L.cdc.papers)} papers (2015–2025).`,
 `ACC: ${fi(L.acc.raw-ex('acc','other_venue'))} American Control Conference proceedings records; removing ${ex('acc','frontmatter')} author-less front-matter items and ${ex('acc','abstract')} one-page talk and poster abstracts leaves ${fi(L.acc.papers)} papers (2015–2025). The 2026 proceedings are not yet in OpenAlex.`,
 `IFAC World Congress: IFAC-PapersOnLine volume 50 issue 1 (2017, Toulouse), volume 53 issue 2 (2020, Berlin) and volume 56 issue 2 (2023, Yokohama), ${fi(L.ifac.papers)} papers after removing contents pages. The 2026 congress proceedings are not yet indexed.`,
 `L-CSS: IEEE Control Systems Letters, ${fi(L.lcss.papers)} papers (2017–2026). The year is taken from the DOI, i.e. acceptance and first online, so that papers with a conference option fall in that conference’s year. It mixes papers with the CDC option, the ACC option and journal-only submissions; no field in the data tells them apart.`,
 `Automatica: ${fi(L.auto.papers)} papers (volumes 51–194, 2015–2026). ${ex('auto','out_of_range')} papers already online in 2027 volumes are left out.`,
 `TAC: IEEE Transactions on Automatic Control, ${fi(L.tac.papers)} papers (volumes 60–71, 2015–2026). ${ex('tac','early_access')} early-access papers not yet assigned to an issue are left out.`,
+`TCNS: IEEE Transactions on Control of Network Systems, ${fi(L.tcns.papers)} papers (volumes 2–13, 2015–2026). ${ex('tcns','early_access')} early-access papers not yet assigned to an issue are left out.`,
 `SICON: SIAM Journal on Control and Optimization, ${fi(L.sicon.papers)} papers (volumes 53–64, 2015–2026).`,
-`Common rules for the journal layers: for Automatica, TAC and SICON the year is the volume year (the year a paper is cited with), not the first-online year; author-less contents and masthead items, errata, editorials, book reviews, and comments on and replies about other papers are not counted as papers (${ex('lcss','editorial')+ex('lcss','frontmatter')} in L-CSS, ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} in Automatica, ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} in TAC, ${ex('sicon','editorial')+ex('sicon','other_venue')} in SICON, including records from other sources that OpenAlex files under these journals).`,
-'Cross-check: Crossref record counts against OpenAlex differ by 1–8 for the three CDC editions sampled (2018, 2020, 2025; table below) and match at 681 for ACC 2023. For TAC, counting all records first published in 2015–2026, Crossref has 8,236 and OpenAlex 7,947, 3.5% fewer; whether the difference is contents-and-advert items or papers has not been resolved. IFAC, L-CSS, Automatica and SICON were not cross-checked.',
+`SCL: Systems & Control Letters, ${fi(L.scl.papers)} papers (volumes 75–218, 2015–2026). ${ex('scl','out_of_range')} papers already online in 2027 volumes are left out.`,
+`Common rules for the journal layers: for Automatica, TAC, TCNS, SICON and SCL the year is the volume year (the year a paper is cited with), not the first-online year; author-less contents and masthead items, errata, editorials, book reviews, and comments on and replies about other papers are not counted as papers (${ex('lcss','editorial')+ex('lcss','frontmatter')} in L-CSS, ${ex('auto','editorial')+ex('auto','frontmatter')+ex('auto','other_venue')} in Automatica, ${ex('tac','editorial')+ex('tac','frontmatter')+ex('tac','other_venue')} in TAC, ${ex('tcns','editorial')+ex('tcns','frontmatter')+ex('tcns','other_venue')} in TCNS, ${ex('sicon','editorial')+ex('sicon','other_venue')} in SICON, ${ex('scl','editorial')+ex('scl','frontmatter')+ex('scl','other_venue')} in SCL, including records from other sources that OpenAlex files under these journals).`,
+'Cross-check: Crossref record counts against OpenAlex differ by 1–8 for the three CDC editions sampled (2018, 2020, 2025; table below) and match at 681 for ACC 2023. For TAC, counting all records first published in 2015–2026, Crossref has 8,236 and OpenAlex 7,947, 3.5% fewer; whether the difference is contents-and-advert items or papers has not been resolved. IFAC, L-CSS, Automatica, TCNS, SICON and SCL were not cross-checked.',
 'Citations are OpenAlex cited-by counts on the retrieval date; FWCI is OpenAlex’s field-weighted citation impact.']],
 ['Scope limits',[
 'Layers do not overlap. A paper presented at CDC but published in L-CSS appears only in the L-CSS layer. Six-page gaps in the CDC proceedings page numbering grow sharply from 2017 and give a rough estimate of how many such papers there were (last column of the CDC check below); this inference has not yet been checked against IEEE Xplore.',
@@ -301,12 +308,15 @@ const METH={zh:(d,L,ex)=>[
 'A joint lab with several parent universities is not rolled into any of them; its authors usually list their own university directly.',
 'Institutions tagged “incl. sub-units” get more than half of their papers through roll-up.']],
 ['Author identity',[
-`Based on OpenAlex author IDs (${d.ids} IDs across all layers plus ${d.idless} bylines without an ID). Same-name IDs that share a coauthor or an institution are merged, which rejoined ${d.joined} authors that had been split across IDs; the result is ${d.authors} authors. Merging runs on all seven layers together, so a person is one entry across layers.`,
+`Based on OpenAlex author IDs (${d.ids} IDs across all layers plus ${d.idless} bylines without an ID). Same-name IDs that share a coauthor or an institution are merged, which rejoined ${d.joined} authors that had been split across IDs; the result is ${d.authors} authors. Merging runs on all nine layers together, so a person is one entry across layers.`,
 'Different people with the same name at the same institution may be merged, and unusual spellings may still be split.']],
 ['Topics and keywords',[
 'Topics and keywords are assigned automatically by OpenAlex from titles and abstracts; they are not the keywords authors picked at submission. Each paper counts toward one primary topic.',
 `Of ${d.kwAll} keywords, the ${d.kwKept} that occur at least ${d.kwMin} times are kept.`,
 'Title-term trends match the English paper titles directly, with no classifier involved.']],
+['How to cite',[
+`If you use numbers, rankings or charts from this site, please cite it and give the data retrieval date (${d.built}), since the numbers change with every rebuild: C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. https://chhsieh0225.github.io/control-venue-stats/`,
+'The bibliographic data come from OpenAlex; please cite it as well: J. Priem, H. Piwowar, R. Orr, “OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts,” arXiv:2205.01833, 2022.']],
 ]};
 const PRESETS=['data-driven','learning','reinforcement learning','model predictive','consensus','event-triggered','barrier function','Koopman','game','neural','distributed optimization','Kalman','stochastic','robust','distributionally robust|Wasserstein','safe|safety','quantum','power|grid'];
 
@@ -340,7 +350,7 @@ const tipRow=(val,name,color)=>el('div',{class:'tr'},color&&el('i',{style:{backg
 /* ---------------------------------------------------------------- data prep */
 function prep(tables,papers){
   T=tables;YEARS=T.years;NY=YEARS.length;AUTH=T.auth;TOPIC=T.topic;SUB=T.sub;KW=T.kw;LAYERS=T.layers.map(l=>({key:l[0],name:l[1]}));
-  const rk=['cdc','acc','ifac','lcss','auto','tac','sicon'];ORD=LAYERS.map((l,k)=>k).sort((a,b)=>rk.indexOf(LAYERS[a].key)-rk.indexOf(LAYERS[b].key));
+  const rk=['cdc','acc','ifac','lcss','auto','tac','tcns','sicon','scl'];ORD=LAYERS.map((l,k)=>k).sort((a,b)=>rk.indexOf(LAYERS[a].key)-rk.indexOf(LAYERS[b].key));
   const ix=(a,b)=>YEARS.map((y,i)=>y>=a&&y<=b?i:-1).filter(i=>i>=0);EARLY=ix(2015,2017);LATE=ix(2023,2025);
   INST=T.inst.map(r=>({name:r[0],cc:r[1],type:r[2],oid:r[3],anc:r[4]||[]}));
   const cci={};const ccOf=c=>{if(!(c in cci)){cci[c]=CC.length;CC.push(c)}return cci[c]};
@@ -451,7 +461,7 @@ function yearBars(vals){const a0=VY[0],N=vLast()-a0+1,W=520,H=150,m={l:8,r:8,t:1
 /* ---------------------------------------------------------------- edition strip */
 let dragA=-1,byMouse=false;
 function setRange(a,b,keep){const lo=VY[0],hi=vLast();S.y0=Math.max(lo,Math.min(a,b));S.y1=Math.min(hi,Math.max(a,b));if(S.y0>S.y1)S.y0=S.y1;NSEL=inRange();S.ppage=0;if(!keep)render()}
-function toggleLayer(k){const L=new Set(S.layers);if(L.has(k)){if(L.size===1)return;L.delete(k)}else L.add(k);const full=S.y0===VY[0]&&S.y1===vLast();S.layers=L;store.set('cdc-layers',act().map(i=>LAYERS[i].key).join(','));activate(full);dragA=-1;render()}
+function toggleLayer(k){const L=new Set(S.layers);if(L.has(k)){if(L.size===1)return;L.delete(k)}else L.add(k);const full=S.y0===VY[0]&&S.y1===vLast();S.layers=L;store.set('cvs-layers2',act().map(i=>LAYERS[i].key).join(','));activate(full);dragA=-1;render()}
 function renderStrip(){const g=$('sgrid'),zh=S.lang==='zh',cdc=S.layers.has(0);g.textContent='';const max=Math.max(...YT,1);
   const lay=$('layers');lay.textContent='';lay.append(el('span',{class:'cap'},t('layers')),...ORD.map(k=>[LAYERS[k].key==='lcss'&&el('span',{class:'sep'}),el('button',{type:'button',class:'chip'+(S.layers.has(k)?' on':''),'aria-pressed':String(S.layers.has(k)),onclick:()=>toggleLayer(k)},LAYERS[k].name,el('span',{class:'num',style:{marginLeft:'6px',color:'var(--ink3)'}},fi(YV[k].reduce((a,b)=>a+b,0))))]).flat().filter(Boolean),el('span',{class:'sub2'},t('layerNote')));
   YEARS.forEach((yr,i)=>{const dis=!YT[i],on=!dis&&i>=S.y0&&i<=S.y1,parts=act().map(k=>LAYERS[k].name+' '+fi(YV[k][i])).join(' · ');
@@ -646,7 +656,7 @@ function render(){hideTip();charts=[];if(!P)return;NSEL=inRange();
   const tb=$('tabs');tb.textContent='';TABS.forEach(x=>tb.append(el('button',{type:'button',role:'tab',id:'tab-'+x[0],'aria-selected':String(S.tab===x[0]),onclick:()=>go(x[0])},t(x[1]))));
   const fn=(TABS.find(x=>x[0]===S.tab)||TABS[0])[2],main=$('main');main.textContent='';main.append(fn());
   const ft=$('foot'),lk=(h,x)=>el('a',{href:h,target:'_blank',rel:'noopener'},x);ft.textContent='';
-  ft.append(el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fNote')));
+  ft.append(el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fCite')+(S.lang==='zh'?'：':': ')+'C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. ',lk('https://chhsieh0225.github.io/control-venue-stats/','https://chhsieh0225.github.io/control-venue-stats/')),el('p',null,t('fNote')));
   if(S.stack.length)renderDrawer()}
 function setLang(l){S.lang=l;store.set('cdc-lang',l);if(P)render();else document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)})}
 $('lang-zh').addEventListener('click',()=>setLang('zh'));$('lang-en').addEventListener('click',()=>setLang('en'));
@@ -659,7 +669,7 @@ const saved=store.get('cdc-lang');if(saved==='en'||saved==='zh')S.lang=saved;
 const h0=location.hash.slice(1);if(TABS.some(x=>x[0]===h0))S.tab=h0;
 document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)});
 Promise.all(['data/tables.json','data/papers.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json()})))
-  .then(([a,b])=>{prep(a,b);const sv0=(store.get('cdc-layers')||'').split(',').map(k=>LAYERS.findIndex(l=>l.key===k)).filter(k=>k>=0);S.layers=new Set(sv0.length?sv0:LAYERS.map((l,k)=>k));activate(true);render()})
+  .then(([a,b])=>{prep(a,b);const sv0=(store.get('cvs-layers2')||'').split(',').map(k=>LAYERS.findIndex(l=>l.key===k)).filter(k=>k>=0);S.layers=new Set(sv0.length?sv0:LAYERS.map((l,k)=>k));activate(true);render()})
   .catch(e=>{$('load').textContent=t('loadErr');console.error(e)});
 })();
 </script>
