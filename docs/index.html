@@ -229,7 +229,7 @@ pFilter:['篩選','Filter'],pClear:['清除','Clear'],pPaper:['論文','Paper'],
 dBack:['返回','Back'],dClose:['關閉','Close'],dInRange:['{0} 範圍內','Within {0}'],dYears:['每年論文數','Papers per year'],dTopPapers:['被引用最多的論文','Most cited papers'],dAll:['列出全部 {0} 篇論文','List all {0} papers'],
 dAuthors:['主要作者','Authors with most papers'],dCo:['合作者','Coauthors'],dTopics:['主要主題','Main topics'],dInsts:['主要機構','Institutions with most papers'],dAff:['論文上所列單位（近期的在前）','Affiliations on the papers, recent first'],dCollab:['合作機構','Collaborating institutions'],dCountries:['國家／地區','Countries / regions'],dPartners:['合作國家／地區','Partner countries'],dSubs:['併入的下屬單位','Sub-units rolled up'],dOA:['在 OpenAlex 開啟','Open in OpenAlex'],
 kindinst:['機構','Institution'],kindcountry:['國家／地區','Country / region'],kindauthor:['作者','Author'],kindtopic:['主題','Topic'],kindkw:['關鍵詞','Keyword'],
-unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],fCite:['引用本站','Cite as'],lConf:['會議','Conferences'],lJour:['期刊','Journals'],
+unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],fCite:['引用本站','Cite as'],fVis:['造訪人次','Visits'],fVisSrc:['訪客來源','Where visitors come from'],lConf:['會議','Conferences'],lJour:['期刊','Journals'],
 };
 const METH={zh:(d,L,ex)=>[
 ['資料來源',[
@@ -276,6 +276,8 @@ const METH={zh:(d,L,ex)=>[
 ['引用本站',[
 `使用本站的數字、排名或圖表時，請引用本站並註明資料擷取日（${d.built}），因為每次重建後數字會變動：C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. https://chhsieh0225.github.io/control-venue-stats/`,
 '書目資料來自 OpenAlex，請一併引用：J. Priem, H. Piwowar, R. Orr, “OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts,” arXiv:2205.01833, 2022.']],
+['訪客統計',[
+'本站用 GoatCounter 統計造訪人次與訪客的來源國家。它不使用 cookie，也不保存可識別個人的資料。']],
 ['致謝',[
 '資料處理程式與網頁由作者指示 Claude（Anthropic，Claude Fable 5.2）撰寫，內容與錯誤由作者負責。']],
 ],en:(d,L,ex)=>[
@@ -323,6 +325,8 @@ const METH={zh:(d,L,ex)=>[
 ['How to cite',[
 `If you use numbers, rankings or charts from this site, please cite it and give the data retrieval date (${d.built}), since the numbers change with every rebuild: C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. https://chhsieh0225.github.io/control-venue-stats/`,
 'The bibliographic data come from OpenAlex; please cite it as well: J. Priem, H. Piwowar, R. Orr, “OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts,” arXiv:2205.01833, 2022.']],
+['Visitor statistics',[
+'This site uses GoatCounter to count visits and the countries visitors come from. It sets no cookies and keeps no data that identifies a person.']],
 ['Acknowledgment',[
 'The data pipeline and the web page were written with Claude (Anthropic, Claude Fable 5.2) under the author’s direction. The author is responsible for the content and for any errors.']],
 ]};
@@ -657,6 +661,14 @@ document.addEventListener('pointerdown',e=>{if(!$('gs-box').contains(e.target))g
 /* ---------------------------------------------------------------- shell */
 const TABS=[['overview','tOverview',viewOverview],['topics','tTopics',viewTopics],['institutions','tInst',viewInst],['countries','tCountry',viewCountry],['authors','tAuthor',viewAuthor],['papers','tPapers',viewPapers],['methods','tMethods',viewMethods]];
 function go(tab){S.tab=tab;if(location.hash!=='#'+tab)location.hash=tab;render();scrollTo({top:Math.min(scrollY,$('main').offsetTop-50)})}
+// Visit counter (GoatCounter): only on the public site, never inside previews or local copies
+const GC='control-venue-stats',GC_SINCE='2026-12-17',GC_ON=location.hostname==='chhsieh0225.github.io';let VIS=null;
+function gcInit(){if(!GC_ON)return;
+  const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(sc);
+  fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count){VIS=String(j.count);if(P)renderFoot()}}).catch(()=>{})}
+function renderFoot(){
+  const ft=$('foot'),lk=(h,x)=>el('a',{href:h,target:'_blank',rel:'noopener'},x);ft.textContent='';
+  ft.append(...[el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fCite')+(S.lang==='zh'?'：':': ')+'C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. ',lk('https://chhsieh0225.github.io/control-venue-stats/','https://chhsieh0225.github.io/control-venue-stats/')),VIS&&el('p',null,t('fVis')+' '+VIS+(S.lang==='zh'?'（自 ':' (since ')+GC_SINCE+(S.lang==='zh'?' 起）· ':') · '),lk('https://'+GC+'.goatcounter.com',t('fVisSrc'))),el('p',null,t('fNote'))].filter(Boolean));}
 function render(){hideTip();charts=[];if(!P)return;NSEL=inRange();
   document.documentElement.lang=S.lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)});document.title=t('title');
   $('gs').placeholder=t('gsPh');$('gs').setAttribute('aria-label',t('gsPh'));gsClose();
@@ -664,14 +676,14 @@ function render(){hideTip();charts=[];if(!P)return;NSEL=inRange();
   renderStrip();
   const tb=$('tabs');tb.textContent='';TABS.forEach(x=>tb.append(el('button',{type:'button',role:'tab',id:'tab-'+x[0],'aria-selected':String(S.tab===x[0]),onclick:()=>go(x[0])},t(x[1]))));
   const fn=(TABS.find(x=>x[0]===S.tab)||TABS[0])[2],main=$('main');main.textContent='';main.append(fn());
-  const ft=$('foot'),lk=(h,x)=>el('a',{href:h,target:'_blank',rel:'noopener'},x);ft.textContent='';
-  ft.append(el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fCite')+(S.lang==='zh'?'：':': ')+'C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. ',lk('https://chhsieh0225.github.io/control-venue-stats/','https://chhsieh0225.github.io/control-venue-stats/')),el('p',null,t('fNote')));
+  renderFoot();
   if(S.stack.length)renderDrawer()}
 function setLang(l){S.lang=l;store.set('cdc-lang',l);if(P)render();else document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)})}
 $('lang-zh').addEventListener('click',()=>setLang('zh'));$('lang-en').addEventListener('click',()=>setLang('en'));
 $('y-from').addEventListener('change',e=>setRange(+e.target.value,Math.max(+e.target.value,S.y1)));
 $('y-to').addEventListener('change',e=>setRange(Math.min(S.y0,+e.target.value),+e.target.value));
 $('y-all').addEventListener('click',()=>{dragA=-1;setRange(VY[0],vLast())});
+gcInit();
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TABS.some(x=>x[0]===h)&&h!==S.tab){S.tab=h;render()}});
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>charts.forEach(f=>f()),150)});
 const saved=store.get('cdc-lang');if(saved==='en'||saved==='zh')S.lang=saved;

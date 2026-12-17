@@ -140,6 +140,12 @@ shown on its "Data & methods" tab, since the numbers change with every rebuild:
 The bibliographic data come from OpenAlex; please cite it as well: Priem, J., Piwowar, H., & Orr, R. (2022).
 *OpenAlex: A fully-open index of scholarly works, authors, venues, institutions, and concepts.* arXiv:2205.01833.
 
+## Visitor statistics
+
+The live site counts visits with [GoatCounter](https://www.goatcounter.com/), which sets no cookies and keeps no
+data that identifies a person. The counter runs only on `chhsieh0225.github.io`, not in local copies. To use
+your own counter in a fork, change `GC` in `docs/index.html`, or set `GC_ON` to `false` to turn it off.
+
 ## Acknowledgment
 
 The data pipeline and the web page were written with Claude (Anthropic, Claude Fable 5.2) under the author's
