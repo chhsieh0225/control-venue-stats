@@ -664,6 +664,7 @@ function go(tab){S.tab=tab;if(location.hash!=='#'+tab)location.hash=tab;render()
 // Visit counter (GoatCounter): only on the public site, never inside previews or local copies
 const GC='control-venue-stats',GC_SINCE='2026-12-17',GC_ON=location.hostname==='chhsieh0225.github.io';let VIS=null;
 function gcInit(){if(!GC_ON)return;
+  window.goatcounter={path:()=>location.pathname};   // count by page, ignoring ?query strings
   const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(sc);
   fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count){VIS=String(j.count);if(P)renderFoot()}}).catch(()=>{})}
 function renderFoot(){
