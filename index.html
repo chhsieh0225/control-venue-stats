@@ -33,7 +33,7 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .mast{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:26px 20px 14px}
 .mast h1{font:600 26px/1.15 var(--fb);margin:4px 0 0;letter-spacing:-.01em;text-wrap:balance}
-.mast p{margin:6px 0 0;color:var(--ink2);font-size:13.5px;max-width:65ch}
+.mast p{margin:6px 0 0;color:var(--ink2);font-size:13.5px;max-width:65ch}.mast p.sis{font-size:12.5px}.mast p.sis a{color:var(--ink2)}
 .seg{display:inline-flex;border:1px solid var(--axis);border-radius:6px;overflow:hidden;background:var(--surface)}
 .seg button{border:0;background:none;padding:5px 12px;cursor:pointer;font:500 13px var(--fb);color:var(--ink2)}
 .seg button+button{border-left:1px solid var(--axis)}
@@ -44,6 +44,7 @@ button,input,select{font:inherit;color:inherit}
     <div class="cap" data-i="eyebrow">三個會議 · 六本期刊 · 2015–2026</div>
     <h1 data-i="title">控制理論旗艦會議與期刊統計</h1>
     <p data-i="lede">CDC、ACC、IFAC World Congress 與 TAC、Automatica、SICON、TCNS、SCL、L-CSS。</p>
+    <p class="sis"><a class="lnk" data-i="sister" href="https://chhsieh0225.github.io/optimization-venue-stats/">姊妹站：最佳化與作業研究期刊統計 →</a></p>
   </div>
   <div class="seg" role="group" aria-label="Language">
     <button type="button" id="lang-zh" aria-pressed="true">中文</button><button type="button" id="lang-en" aria-pressed="false">EN</button>
@@ -229,7 +230,7 @@ pFilter:['篩選','Filter'],pClear:['清除','Clear'],pPaper:['論文','Paper'],
 dBack:['返回','Back'],dClose:['關閉','Close'],dInRange:['{0} 範圍內','Within {0}'],dYears:['每年論文數','Papers per year'],dTopPapers:['被引用最多的論文','Most cited papers'],dAll:['列出全部 {0} 篇論文','List all {0} papers'],
 dAuthors:['主要作者','Authors with most papers'],dCo:['合作者','Coauthors'],dTopics:['主要主題','Main topics'],dInsts:['主要機構','Institutions with most papers'],dAff:['論文上所列單位（近期的在前）','Affiliations on the papers, recent first'],dCollab:['合作機構','Collaborating institutions'],dCountries:['國家／地區','Countries / regions'],dPartners:['合作國家／地區','Partner countries'],dSubs:['併入的下屬單位','Sub-units rolled up'],dOA:['在 OpenAlex 開啟','Open in OpenAlex'],
 kindinst:['機構','Institution'],kindcountry:['國家／地區','Country / region'],kindauthor:['作者','Author'],kindtopic:['主題','Topic'],kindkw:['關鍵詞','Keyword'],
-unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],fCite:['引用本站','Cite as'],fVis:['造訪人次','Visits'],lConf:['會議','Conferences'],lJour:['期刊','Journals'],
+unknown:['未知','Unknown'],fAuthor:['作者','Author'],fData:['資料來源','Data'],fCode:['原始碼','Source code'],fFix:['回報錯誤','Report an error'],fNote:['非官方網站，與 IEEE、IFAC、SIAM、Elsevier 及各會議主辦單位無關。排名只反映論文數量，不代表研究品質；作者與機構的辨識有誤差，發現錯誤請到 GitHub 回報。','Unofficial site, not affiliated with IEEE, IFAC, SIAM, Elsevier or the conference organisers. Rankings reflect paper counts, not research quality; author and institution matching has errors, so please report any you find on GitHub.'],prev:['先前：','previously: '],fCite:['引用本站','Cite as'],sister:['姊妹站：最佳化與作業研究期刊統計 →','Sister site: optimization and operations research journals →'],fVis:['造訪人次','Visits'],lConf:['會議','Conferences'],lJour:['期刊','Journals'],
 };
 const METH={zh:(d,L,ex)=>[
 ['資料來源',[
@@ -662,14 +663,14 @@ document.addEventListener('pointerdown',e=>{if(!$('gs-box').contains(e.target))g
 const TABS=[['overview','tOverview',viewOverview],['topics','tTopics',viewTopics],['institutions','tInst',viewInst],['countries','tCountry',viewCountry],['authors','tAuthor',viewAuthor],['papers','tPapers',viewPapers],['methods','tMethods',viewMethods]];
 function go(tab){S.tab=tab;if(location.hash!=='#'+tab)location.hash=tab;render();scrollTo({top:Math.min(scrollY,$('main').offsetTop-50)})}
 // Visit counter (GoatCounter): only on the public site, never inside previews or local copies
-const GC='control-venue-stats',GC_SINCE=['2026 年 12 月','December 2026'],GC_ON=location.hostname==='chhsieh0225.github.io';let VIS=null;
+const SIS='https://chhsieh0225.github.io/optimization-venue-stats/',GC='control-venue-stats',GC_SINCE=['2026 年 12 月','December 2026'],GC_ON=location.hostname==='chhsieh0225.github.io';let VIS=null;
 function gcInit(){if(!GC_ON)return;
   window.goatcounter={path:()=>location.pathname};   // count by page, ignoring ?query strings
   const sc=document.createElement('script');sc.async=true;sc.src='https://gc.zgo.at/count.js';sc.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(sc);
   fetch('https://'+GC+'.goatcounter.com/counter/TOTAL.json?no_branding=1').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.count){VIS=String(j.count);if(P)renderFoot()}}).catch(()=>{})}
 function renderFoot(){
   const ft=$('foot'),lk=(h,x)=>el('a',{href:h,target:'_blank',rel:'noopener'},x);ft.textContent='';
-  ft.append(...[el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix'))),el('p',null,t('fCite')+(S.lang==='zh'?'：':': ')+'C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. ',lk('https://chhsieh0225.github.io/control-venue-stats/','https://chhsieh0225.github.io/control-venue-stats/')),VIS&&el('p',null,t('fVis')+' '+VIS+(S.lang==='zh'?'（自 '+GC_SINCE[0]+'起）':' (since '+GC_SINCE[1]+')')),el('p',null,t('fNote'))].filter(Boolean));}
+  ft.append(...[el('p',null,t('fAuthor')+(S.lang==='zh'?'：':': ')+'Chung-Han Hsieh (National Tsing Hua University)',' · ',t('fData')+(S.lang==='zh'?'：':': '),lk('https://openalex.org','OpenAlex'),' (CC0) · ',lk('https://github.com/chhsieh0225/control-venue-stats',t('fCode')),' · ',lk('https://github.com/chhsieh0225/control-venue-stats/issues',t('fFix')),' · ',el('a',{href:SIS},t('sister'))),el('p',null,t('fCite')+(S.lang==='zh'?'：':': ')+'C.-H. Hsieh, “Control theory: flagship conferences and journals in numbers,” 2026. ',lk('https://chhsieh0225.github.io/control-venue-stats/','https://chhsieh0225.github.io/control-venue-stats/')),VIS&&el('p',null,t('fVis')+' '+VIS+(S.lang==='zh'?'（自 '+GC_SINCE[0]+'起）':' (since '+GC_SINCE[1]+')')),el('p',null,t('fNote'))].filter(Boolean));}
 function render(){hideTip();charts=[];if(!P)return;NSEL=inRange();
   document.documentElement.lang=S.lang==='zh'?'zh-Hant':'en';document.querySelectorAll('[data-i]').forEach(n=>{n.textContent=t(n.dataset.i)});document.title=t('title');
   $('gs').placeholder=t('gsPh');$('gs').setAttribute('aria-label',t('gsPh'));gsClose();
